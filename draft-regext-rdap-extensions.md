@@ -492,8 +492,8 @@ The following example shows this use with a JSON object:
         {
           "description":
           [
-            "Query the database."
-            "JSON replaces the Whois."
+            "Query the database.",
+            "JSON replaces the Whois.",
             "Structured data flows."
           ]
         }
