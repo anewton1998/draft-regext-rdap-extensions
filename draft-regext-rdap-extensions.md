@@ -369,13 +369,13 @@ parameters, whether prefixed with an extension identifier or not, is
 not supported by [@!RFC9082] and [@!RFC7480].
 
 Furthermore, [@!RFC3986] and [@!RFC9110] do not define the name=value pair
-format of a query string. This is defined in [@!RFC1866].
+format of a query string. This is defined in [@!WHATWG].
 
 Despite this, there are several extensions that do specify query
 parameters.  This document updates [@!RFC9082] with regard to the use
 of RDAP extension identifiers in URL query parameters. Query parameters
 are to follow the form for form-urlencoded media type as defined in
-[@!RFC1866].
+[@!WHATWG].
 
 When an RDAP extension defines query parameters, those query parameter
 names MUST be constructed in the same manner as URL path segments
@@ -1348,3 +1348,11 @@ and Sue Hares.
     </front>
 </reference>
 
+<reference anchor='WHATWG' target='https://url.spec.whatwg.org/commit-snapshots/4f461b81a748443b235840599cea6290df40329a'>
+    <front>
+        <title>WHATWG Living Standard, https://url.spec.whatwg.org/</title>
+        <author>
+            <organization>WHATWG</organization>
+        </author>
+    </front>
+</reference>
