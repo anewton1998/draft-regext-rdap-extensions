@@ -1160,10 +1160,12 @@ and MUST NOT be denoted as a "work in progress" or similar description.
 
 ### Expert Review
 
-The RDAP Extensions Registry should have as a minimum three expert reviewers
-and ideally four or five. An expert reviewer assigned to the review of an RDAP
-extension registration must have another expert reviewer double-check any
-submitted registration.
+The RDAP Extensions Registry should have as a minimum three expert
+reviewers and ideally four or five, with one expert reviewer designated
+as the "primary" expert and given the additional role of coordinating
+expert reviews.  An expert reviewer assigned to
+the review of an RDAP extension registration must have another expert
+reviewer double-check any submitted registration.
 
 Expert reviewers are to use the following criteria for extensions
 defined in this document, [@!RFC7480], [@!RFC9082], and [@!RFC9083].
@@ -1251,7 +1253,9 @@ values for those new types beyond the specification of this document and [@!RFC9
 Designated experts MUST evaluate registrations with those criteria.
 
 The [@rdap-json-values] registry should have as a minimum three expert reviewers
-and ideally four or five. An expert reviewer assigned to the review of an RDAP
+and ideally four or five, with one expert reviewer designated as the "primary"
+expert and given the additional role of coordinating expert reviews.
+An expert reviewer assigned to the review of an RDAP
 JSON values registration must have another expert reviewer double-check any
 submitted registration.
 
