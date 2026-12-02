@@ -1243,14 +1243,15 @@ without processing.
 
 ### Expert Review
 
-Designated experts MUST reject any registration that is a duplicate of an
-existing registration, and all registrations are to be considered case-insensitive.
-That is, any new registration that is a case-variant of an existing registration
-MUST be rejected.
+Designated experts MUST reject any registration that is a duplicate
+of an existing registration where a duplicate is defined as having
+the same type and value, and all registrations are to be
+considered case-insensitive.  That is, any new registration with a value
+that is a case-variant of an existing registration value MUST be rejected.
 
-Definitions of new types (see above) MAY additionally constrain the format of
-values for those new types beyond the specification of this document and [@!RFC9083].
-Designated experts MUST evaluate registrations with those criteria.
+Definitions of new types (see above) MAY additionally constrain the
+format of values for those new types beyond the specification of this
+document and [RFC9083].  Definition of new types requires IETF consensus.
 
 The [@rdap-json-values] registry should have as a minimum three expert reviewers
 and ideally four or five, with one expert reviewer designated as the "primary"
