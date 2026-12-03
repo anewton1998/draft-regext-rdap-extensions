@@ -369,13 +369,13 @@ parameters, whether prefixed with an extension identifier or not, is
 not supported by [@!RFC9082] and [@!RFC7480].
 
 Furthermore, [@!RFC3986] and [@!RFC9110] do not define the name=value pair
-format of a query string. This is defined in [@!RFC1866].
+format of a query string. This is defined in [@!WHATWG].
 
 Despite this, there are several extensions that do specify query
 parameters.  This document updates [@!RFC9082] with regard to the use
 of RDAP extension identifiers in URL query parameters. Query parameters
 are to follow the form for form-urlencoded media type as defined in
-[@!RFC1866].
+[@!WHATWG].
 
 When an RDAP extension defines query parameters, those query parameter
 names MUST be constructed in the same manner as URL path segments
@@ -492,8 +492,8 @@ The following example shows this use with a JSON object:
         {
           "description":
           [
-            "Query the database."
-            "JSON replaces the Whois."
+            "Query the database.",
+            "JSON replaces the Whois.",
             "Structured data flows."
           ]
         }
@@ -1160,10 +1160,12 @@ and MUST NOT be denoted as a "work in progress" or similar description.
 
 ### Expert Review
 
-The RDAP Extensions Registry should have as a minimum three expert reviewers
-and ideally four or five. An expert reviewer assigned to the review of an RDAP
-extension registration must have another expert reviewer double-check any
-submitted registration.
+The RDAP Extensions Registry should have as a minimum three expert
+reviewers and ideally four or five, with one expert reviewer designated
+as the "primary" expert and given the additional role of coordinating
+expert reviews.  An expert reviewer assigned to
+the review of an RDAP extension registration must have another expert
+reviewer double-check any submitted registration.
 
 Expert reviewers are to use the following criteria for extensions
 defined in this document, [@!RFC7480], [@!RFC9082], and [@!RFC9083].
@@ -1241,17 +1243,20 @@ without processing.
 
 ### Expert Review
 
-Designated experts MUST reject any registration that is a duplicate of an
-existing registration, and all registrations are to be considered case-insensitive.
-That is, any new registration that is a case-variant of an existing registration
-MUST be rejected.
+Designated experts MUST reject any registration that is a duplicate
+of an existing registration where a duplicate is defined as having
+the same type and value, and all registrations are to be
+considered case-insensitive.  That is, any new registration with a value
+that is a case-variant of an existing registration value MUST be rejected.
 
-Definitions of new types (see above) MAY additionally constrain the format of
-values for those new types beyond the specification of this document and [@!RFC9083].
-Designated experts MUST evaluate registrations with those criteria.
+Definitions of new types (see above) MAY additionally constrain the
+format of values for those new types beyond the specification of this
+document and [RFC9083].  Definition of new types requires IETF consensus.
 
 The [@rdap-json-values] registry should have as a minimum three expert reviewers
-and ideally four or five. An expert reviewer assigned to the review of an RDAP
+and ideally four or five, with one expert reviewer designated as the "primary"
+expert and given the additional role of coordinating expert reviews.
+An expert reviewer assigned to the review of an RDAP
 JSON values registration must have another expert reviewer double-check any
 submitted registration.
 
@@ -1288,7 +1293,7 @@ constraints of query parameter usage as defined in (#redirects_author).
 The following individuals have provided feedback and contributions to the
 content and direction of this document: James Gould, Scott Hollenbeck,
 Ties de Kock, Pawel Kowalik, Kaveh Ranjbar, Daniel Keathley, Mario Loffredo,
-and Sue Hares.
+Gavin Brown, and Sue Hares.
 
 {backmatter}
 
@@ -1348,3 +1353,11 @@ and Sue Hares.
     </front>
 </reference>
 
+<reference anchor='WHATWG' target='https://url.spec.whatwg.org/commit-snapshots/4f461b81a748443b235840599cea6290df40329a'>
+    <front>
+        <title>WHATWG Living Standard, https://url.spec.whatwg.org/</title>
+        <author>
+            <organization>WHATWG</organization>
+        </author>
+    </front>
+</reference>
