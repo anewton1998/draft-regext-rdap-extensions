@@ -108,7 +108,7 @@ appear in all capitals, as shown here.
 ## Purpose {#purpose}
 
 [@!RFC7480, section 6] describes the identifier used to signify RDAP
-extensions and the IANA registry ([@rdap-extensions]) into which RDAP extensions are to be
+extensions and the IANA registry ([@iana-rdap-extensions-registry]) into which RDAP extensions are to be
 registered.
 
 When in use in RDAP, extension identifiers are prepended to URL path
@@ -123,7 +123,7 @@ used by the server.
 The main purpose of the extension identifier is to act as a namespace,
 preventing collisions between elements from different extensions.
 Additionally, implementers and operators can use the extension
-identifiers to find extension definitions via [@rdap-extensions].
+identifiers to find extension definitions via [@iana-rdap-extensions-registry].
 
 ### Profile Extensions {#profiles}
 
@@ -232,7 +232,7 @@ Extension identifiers MUST NOT start with "example" in any mixed capitalization 
 identifiers are reserved for use as examples in documentation.
 
 Extension identifiers starting with "draft" are reserved for descriptions of works in-progress
-and MUST NOT be registered in the [@rdap-extensions] registry.
+and MUST NOT be registered in the [@iana-rdap-extensions-registry] registry.
 
 [@!RFC7480] does not explicitly state that extension identifiers are
 case-sensitive.  This document clarifies the formulation in [@!RFC7480]
@@ -677,7 +677,7 @@ is detected. Servers MUST NOT issue responses that cause referral loops.
 
 ## Interpretation of IANA Registry Values
 
-RDAP clients MUST match values of "rdapConformance" array with the values in the [@rdap-extensions] registry using
+RDAP clients MUST match values of "rdapConformance" array with the values in the [@iana-rdap-extensions-registry] registry using
 case-insensitive matching to handle server implementations incorrectly
 using the wrong case.
 
@@ -1127,7 +1127,7 @@ extensions that are similarly non-compliant will not be registered.
 
 ## RDAP Extensions Registry {#rdap_extensions_registry}
 
-[@!RFC7480] defines the [@rdap-extensions] registry.
+[@!RFC7480] defines the [@iana-rdap-extensions-registry] registry.
 This document does not change the purpose of this registry but does
 update the structure and procedures to be used by its expert reviewers.
 
@@ -1327,7 +1327,7 @@ Gavin Brown, and Sue Hares.
     </front>
 </reference>
 
-<reference anchor='rdap-extensions' target='https://www.iana.org/assignments/rdap-extensions/rdap-extensions.xhtml'>
+<reference anchor='iana-rdap-extensions-registry' target='https://www.iana.org/assignments/rdap-extensions/rdap-extensions.xhtml'>
     <front>
         <title>RDAP Extensions</title>
         <author>
