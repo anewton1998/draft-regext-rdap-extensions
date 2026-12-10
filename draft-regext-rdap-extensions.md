@@ -54,9 +54,10 @@ Domain Name Registries (DNRs), Regional Internet Registries
 RDAP queries are defined in [@!RFC9082] and RDAP responses are defined
 in [@!RFC9083].
 
-RDAP contains a means to define extensions for queries not found in
-[@!RFC9082] and responses not found in [@!RFC9083]. RDAP extensions
-are also described in [@!RFC7480].  This document describes the
+RDAP contains a means to define extensions to queries found in
+[@!RFC9082], new queries not found in [@!RFC9082], for responses 
+found in [@!RFC9083], and new queries not found in [@!RFC9083]. RDAP extensions are
+also described in [@!RFC7480]. This document describes the
 requirements for RDAP extension definition and use, clarifying
 ambiguities and defining additional semantics and options that were
 previously implicit or under-specified, and places some constraints
