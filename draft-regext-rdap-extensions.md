@@ -681,7 +681,7 @@ RDAP clients MUST match values of "rdapConformance" array with the values in the
 case-insensitive matching to handle server implementations incorrectly
 using the wrong case.
 
-RDAP clients MUST match values in the [@rdap-json-values] registry using case-insensitive matching
+RDAP clients MUST match values in [@iana-rdap-json-values-registry] using case-insensitive matching
 to handle scenarios in which servers incorrectly use the wrong case.
 
 # Extension Author Considerations {#extension_author_considerations}
@@ -1197,7 +1197,7 @@ they are also expected to use their good technical judgement when evaluating req
 
 ## RDAP JSON Values Registry {#rdap_json_values_registry}
 
-[@!RFC9083, section 10.2] defines the [@rdap-json-values].
+[@!RFC9083, section 10.2] defines the [@iana-rdap-json-values-registry].
 This registry contains values to be used in the JSON values of RDAP responses.
 
 ### Registration Procedures
@@ -1208,7 +1208,7 @@ IETF MAY register values in this registry via requests to the IANA. IANA
 is requested to send a copy of all requests to
 regext@ietf.org or its successor (i.e., requests from both IETF and non-IETF origins).
 
-This document does not change the [@rdap-json-values] nor its purpose.
+This document does not change the [@iana-rdap-json-values-registry] nor its purpose.
 However, this document does update the procedures for registrations and the
 processes to be used by its expert reviewers.
 
@@ -1254,7 +1254,7 @@ Definitions of new types (see above) MAY additionally constrain the
 format of values for those new types beyond the specification of this
 document and [RFC9083].  Definition of new types requires IETF consensus.
 
-The [@rdap-json-values] registry should have as a minimum three expert reviewers
+[@iana-rdap-json-values-registry] should have as a minimum three expert reviewers
 and ideally four or five, with one expert reviewer designated as the "primary"
 expert and given the additional role of coordinating expert reviews.
 An expert reviewer assigned to the review of an RDAP
@@ -1336,7 +1336,7 @@ Gavin Brown, and Sue Hares.
     </front>
 </reference>
 
-<reference anchor='rdap-json-values' target='https://www.iana.org/assignments/rdap-json-values/rdap-json-values.xhtml'>
+<reference anchor='iana-rdap-json-values-registry' target='https://www.iana.org/assignments/rdap-json-values/rdap-json-values.xhtml'>
     <front>
         <title>RDAP JSON Values</title>
         <author>
