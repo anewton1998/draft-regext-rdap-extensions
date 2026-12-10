@@ -651,19 +651,21 @@ or media type parameters MUST have IETF consensus.
 
 ## Redirects {#redirects_implementer}
 
-[@!RFC7480] describes the use of redirects in RDAP. Redirects are prominent
-in the discovery of authoritative RIR servers, as the process outlined in
-[@!RFC9224], which uses IANA allocations, does not account for transfers of
-resources between RIRs. [@!RFC7480, section 4.3] instructs servers to ignore
-unknown query parameters (where "unknown" generally means no defined implementation behavior).
-As it relates to issuing URLs for redirects, servers
-MUST NOT blindly copy query parameters from a request to a redirect URL as
-query parameters may contain sensitive information, such as security credentials,
-not relevant to the target server of the URL. Following the advice in [@!RFC7480],
-servers MUST only place query parameters in redirect URLs when it is known
-by the origin server (the server issuing the redirect) that the target server
-(the server referenced by the redirect) can process the query parameter and
-is a proper target for the contents of the query parameter.
+[@!RFC7480] describes the use of redirects in RDAP. Redirects are
+prominent in the discovery of authoritative RIR servers, as the
+process outlined in [@!RFC9224], which uses IANA allocations, does not
+account for transfers of resources between RIRs.
+[@!RFC7480, section 4.3] instructs servers to ignore unknown query parameters, where
+"unknown" generally means no defined implementation behavior. As it
+relates to issuing URLs for redirects, servers MUST NOT blindly copy
+query parameters from a request to a redirect URL as query parameters
+may contain sensitive information, such as security credentials, not
+relevant to the target server of the URL. Following the advice in
+[@!RFC7480], servers MUST only place query parameters in redirect URLs
+when it is known by the origin server (the server issuing the
+redirect) that the target server (the server referenced by the
+redirect) can process the query parameter and is a proper target for
+the contents of the query parameter.
 
 ## Referral and Redirect Loops {#referral_and_redirect_loops}
 
@@ -677,12 +679,14 @@ is detected. Servers MUST NOT issue responses that cause referral loops.
 
 ## Interpretation of IANA Registry Values
 
-RDAP clients MUST match values of "rdapConformance" array with the values in [@iana-rdap-extensions-registry] using
-case-insensitive matching to handle server implementations incorrectly
-using the wrong case.
+RDAP clients SHOULD match values of "rdapConformance" array with the
+values in the [@iana-rdap-extensions-registry] using case-insensitive
+matching to handle server implementations incorrectly using the wrong
+case. Servers MUST use the registered values.
 
-RDAP clients MUST match values in [@iana-rdap-json-values-registry] using case-insensitive matching
-to handle scenarios in which servers incorrectly use the wrong case.
+RDAP clients SHOULD match values in the [@iana-rdap-json-values-registry]
+using case-insensitive matching to handle scenarios in which servers
+incorrectly use the wrong case. Servers MUST use the case of the registered values.
 
 # Extension Author Considerations {#extension_author_considerations}
 
@@ -704,7 +708,7 @@ servers of differing authorities.
 
 Extensions MAY use query parameters in scenarios where the client has
 a priori knowledge of the authoritative server to which queries are to
-be sent, and will be sending queries to that server directly.
+be sent and will be sending queries to that server directly.
 Searches ([@!RFC9083, section 8]) are an example scenario where a
 client will be operating in this way.
 
@@ -1093,7 +1097,7 @@ within the extension's namespace.  Therefore, an extension may define
 the use of its own JSON values together with the use of JSON values
 from other extensions or RDAP specifications. As with the
 [@icann-profile] and [@nro-profile] extensions, the extension may 
-simply signal policy applied to previously-defined RDAP structures
+simply signal policy applied to previously defined RDAP structures
 (see (#profiles)).
 
 # Existing Extension Registrations {#existing_extension_registrations}
