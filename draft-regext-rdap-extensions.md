@@ -232,7 +232,7 @@ Extension identifiers MUST NOT start with "example" in any mixed capitalization 
 identifiers are reserved for use as examples in documentation.
 
 Extension identifiers starting with "draft" are reserved for descriptions of works in-progress
-and MUST NOT be registered in the [@iana-rdap-extensions-registry] registry.
+and MUST NOT be registered in [@iana-rdap-extensions-registry].
 
 [@!RFC7480] does not explicitly state that extension identifiers are
 case-sensitive.  This document clarifies the formulation in [@!RFC7480]
@@ -677,7 +677,7 @@ is detected. Servers MUST NOT issue responses that cause referral loops.
 
 ## Interpretation of IANA Registry Values
 
-RDAP clients MUST match values of "rdapConformance" array with the values in the [@iana-rdap-extensions-registry] registry using
+RDAP clients MUST match values of "rdapConformance" array with the values in [@iana-rdap-extensions-registry] using
 case-insensitive matching to handle server implementations incorrectly
 using the wrong case.
 
@@ -1127,7 +1127,7 @@ extensions that are similarly non-compliant will not be registered.
 
 ## RDAP Extensions Registry {#rdap_extensions_registry}
 
-[@!RFC7480] defines the [@iana-rdap-extensions-registry] registry.
+[@!RFC7480] defines [@iana-rdap-extensions-registry].
 This document does not change the purpose of this registry but does
 update the structure and procedures to be used by its expert reviewers.
 
