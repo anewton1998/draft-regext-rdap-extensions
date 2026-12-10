@@ -364,23 +364,23 @@ with the queries defined by an extension (e.g., extension "example2" defining
 
 Although [@!RFC9082] describes the use of URL query strings, it does
 not define their use with extensions. [@!RFC7480] instructs servers to
-ignore unknown query parameters, where a query parameter is defined as
-an explicitly named value in a query string. Therefore, the use of query
-parameters, whether prefixed with an extension identifier or not, is
-not supported by [@!RFC9082] and [@!RFC7480].
+ignore unknown query parameters, where a query parameter is defined
+as an explicitly named value in a query string. Therefore, the use
+of query parameters, whether prefixed with an extension identifier or
+not, is not specified by [@!RFC9082] and [@!RFC7480].
 
-Furthermore, [@!RFC3986] and [@!RFC9110] do not define the name=value pair
-format of a query string. This is defined in [@!WHATWG].
+Furthermore, [@!RFC3986] and [@!RFC9110] do not define the name=value
+pair format of a query string. This is defined in [@!WHATWG].
 
 Despite this, there are several extensions that do specify query
-parameters.  This document updates [@!RFC9082] with regard to the use
-of RDAP extension identifiers in URL query parameters. Query parameters
-are to follow the form for form-urlencoded media type as defined in
-[@!WHATWG].
+parameters. This document updates [@!RFC9082] by specifying the use
+of query strings in extensions.
 
-When an RDAP extension defines query parameters, those query parameter
-names MUST be constructed in the same manner as URL path segments
-(that is, extension identifier + '_' + parameter name).
+When an RDAP extension defines the use of query strings as a set
+of query parameters, they are to follow the form for the form-urlencoded
+media type as defined in [@!WHATWG]. The query
+parameter names MUST be constructed in the same manner as URL path
+segments (that is, extension identifier + '_' + parameter name).
 
 See (#redirects_author) and (#referrals) for other guidance on the use of
 query parameters, and see (#security_considerations) and
