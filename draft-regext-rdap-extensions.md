@@ -600,10 +600,10 @@ Figure: Example search result name with extension identifier.
 extension identifiers in the "rdapConformance" member of an RDAP
 response:
 
-    A response to a "help" request will include identifiers for all of
-    the specifications supported by the server. A response to any
-    other request will include only identifiers for the specifications
-    used in the construction of the response.
+> A response to a "help" request will include identifiers for all of
+> the specifications supported by the server. A response to any
+> other request will include only identifiers for the specifications
+> used in the construction of the response.
 
 A strict interpretation of this wording where "construction of the
 response" refers only to the JSON structure would rule out the use of
