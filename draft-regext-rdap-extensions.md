@@ -198,32 +198,34 @@ extension identifiers in the "rdapConformance" array of a response to a "/help" 
 
 ## Syntax {#syntax}
 
-In brief, RDAP extension identifiers start with an alphabetic
-character and may contain alphanumeric characters and "_" (underscore)
-characters. This formulation was explicitly chosen to allow
-compatibility with variable names in programming languages and
-transliteration with XML. See [@!RFC7480, section 6] and [@!RFC9083, section 2.1].
+In brief, [@!RFC7480, Section 6] specifies that RDAP extension
+identifiers start with a US-ASCII alphabetic character, may contain
+US-ASCII alphanumeric characters and "_" (underscore) characters,
+and should not begin with "xml". This formulation was chosen to
+allow compatibility with variable names in programming languages
+and transliteration with XML. [@!RFC9083, Section 2.1] applies the
+same limits to JSON member names.
 
 RDAP extension identifiers have no explicit structure, and are opaque
 insofar as no inner-meaning can be "seen" in them.
 
-RDAP extensions MUST NOT define an extension identifier that
-may collide with an existing extension identifier. RDAP extensions
-MUST NOT define an extension identifier, which when appended with
-an underscore character would be a substring starting from the first
-character of an existing extension identifier. Similarly, RDAP extensions
-MUST NOT define an extension identifier starting with a substring of
-an existing extension identifier appended with an underscore.
-For example, if there were a pre-existing
+RDAP extensions MUST NOT define an extension identifier that is
+identical to an existing extension identifier, or identical to the
+part of an existing extension identifier that precedes any of its
+underscore characters. For example, if there were a pre-existing
 identifier of "example1_bar", another extension could not define the
-identifier "example1". Likewise, if there were a pre-existing identifier of
-"example1_bar", another extension could not define the identifier
-"example1_bar_buzz".  However, an extension could define "exampleThing" if there
-were a pre-existing definition of "exampleThingOther", and vice versa.
+identifier "example1". However, an extension could define
+"exampleThing" if there were a pre-existing definition of
+"exampleThingOther", and vice versa.
 
-For this reason, this document updates the guidance of [@!RFC7480] regarding
-underscore characters: RDAP extensions MUST NOT use an underscore character in their RDAP extension identifier. 
-Implementers should be aware that existing extension identifiers do contain underscore characters.
+This document updates the guidance of [@!RFC7480] regarding underscore
+characters: RDAP extensions MUST NOT use an underscore character in
+their RDAP extension identifier. Because an extension identifier is
+joined to path segments, query parameter names, and JSON member names
+with an underscore, an identifier that itself contains an underscore
+could be mistaken for one of those names. Implementers should be
+aware that existing extension identifiers do contain underscore
+characters.
 
 Extension identifiers containing the word "ietf" in any mixed capitalization
 MUST have IETF consensus.
