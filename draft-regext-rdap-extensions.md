@@ -8,10 +8,10 @@ updates = [7480, 9082, 9083]
 
 [seriesInfo]
 name = "Internet-Draft"
-value = "draft-ietf-regext-rdap-extensions-19"
+value = "draft-ietf-regext-rdap-extensions-20"
 stream = "IETF"
 status = "standard"
-date = 2026-11-19T00:00:00Z
+date = 2026-12-14T00:00:00Z
 
 [[author]]
 initials="A."
