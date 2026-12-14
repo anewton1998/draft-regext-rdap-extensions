@@ -198,12 +198,12 @@ extension identifiers in the "rdapConformance" array of a response to a "/help" 
 
 ## Syntax {#syntax}
 
-In brief, [@!RFC7480, Section 6] specifies that RDAP extension
+In brief, [@!RFC7480, section 6] specifies that RDAP extension
 identifiers start with a US-ASCII alphabetic character, may contain
 US-ASCII alphanumeric characters and "_" (underscore) characters,
 and should not begin with "xml". This formulation was chosen to
 allow compatibility with variable names in programming languages
-and transliteration with XML. [@!RFC9083, Section 2.1] applies the
+and transliteration with XML. [@!RFC9083, section 2.1] applies the
 same limits to JSON member names.
 
 RDAP extension identifiers have no explicit structure, and are opaque
