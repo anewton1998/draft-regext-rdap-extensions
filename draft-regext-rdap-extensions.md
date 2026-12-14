@@ -1258,7 +1258,7 @@ that is a case-variant of an existing registration value MUST be rejected.
 
 Definitions of new types (see above) MAY additionally constrain the
 format of values for those new types beyond the specification of this
-document and [RFC9083].  Definition of new types requires IETF consensus.
+document and [@!RFC9083].  Definition of new types requires IETF consensus.
 
 [@iana-rdap-json-values-registry] should have as a minimum three expert reviewers
 and ideally four or five, with one expert reviewer designated as the "primary"
