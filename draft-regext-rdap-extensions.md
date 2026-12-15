@@ -225,7 +225,7 @@ identifier "example1". However, an extension could define
 This document updates the guidance of RFC 7480 [@!STD95] regarding underscore
 characters: RDAP extensions MUST NOT use an underscore character in
 their RDAP extension identifier. Because an extension identifier is
-joined to URI path segments, query parameter names, and JSON member names
+joined to URI path segments, URI query parameter names, and JSON member names
 with an underscore, an identifier that itself contains an underscore
 could be mistaken for one of those names. Implementers should be
 aware that existing extension identifiers do contain underscore
