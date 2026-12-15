@@ -1,5 +1,5 @@
 %%%
-Title = "RDAP Extensions"
+Title = "Registration Data Access Protocol (RDAP) Extensions"
 area = "Applications and Real-Time Area (ART)"
 workgroup = "Registration Protocols Extensions (regext)"
 abbrev = "rdap-extensions"
@@ -41,37 +41,41 @@ email = "tomh@apnic.net"
 
 .# Abstract
 
-This document describes, clarifies and further specifies the usage of extensions in RDAP.
+This document describes, clarifies, and further specifies the usage of extensions in Registration Data Access Protocol (RDAP).
+
+This document updates RFCs 7480, 9082, and 9083.
 
 {mainmatter}
 
 # Background
 
-The Registration Data Access Protocol (RDAP) defines a uniform protocol
+The Registration Data Access Protocol (RDAP) [@!STD95] defines a uniform protocol
 for accessing data from Internet operations registries, specifically
 Domain Name Registries (DNRs), Regional Internet Registries
 (RIRs), and other registries in the Internet Number Registry System (INRS).
-RDAP queries are defined in [@!RFC9082] and RDAP responses are defined
-in [@!RFC9083].
+RDAP queries are defined in RFC 9082 [@!STD95] while RDAP responses are defined
+in RFC 9083 [@!STD95].
 
-RDAP contains a means to define extensions to queries found in
-[@!RFC9082], new queries not found in [@!RFC9082], for responses 
-found in [@!RFC9083], and new queries not found in [@!RFC9083]. RDAP extensions are
-also described in [@!RFC7480]. This document describes the
+RDAP supports means to define extensions to queries found in
+RFC 9082 [@!STD95], new queries not found in RFC 9082 [@!STD95], for responses 
+found in RFC 9083 [@!STD95], and new responses not found in RFC 9083 [@!STD95]. RDAP extensions are
+also described in RFC 7480 [@!STD95].
+
+This document describes the
 requirements for RDAP extension definition and use, clarifying
 ambiguities and defining additional semantics and options that were
 previously implicit or under-specified, and places some constraints
-on the definition of RDAP extensions to prevent collisions with
+on the definition of future RDAP extensions to prevent collisions with
 various extension mechanisms.
 
 As deployed, RDAP is an ecosystem of servers operated by separate
 authorities of information, where information is interlinked from
 one authority to another. Bootstrap servers issue HTTP redirects to
-authoritative TLD and RIR servers, and those servers may directly refer
+authoritative Top-Level Domain (TLD) and RIR servers, which may directly refer
 to information held by domain registrars or other Internet Number
 registries. Each redirect and referral must be correctly interpreted
-and followed by a client. Therefore, RDAP extensions must be constructed with regard
-to the whole ecosystem, and be specified in such a manner as to
+and followed by a client for the query to be successful. Therefore, RDAP extensions must be constructed with regard
+to the whole ecosystem and be specified to
 accommodate these interconnections and the various paths and mechanisms
 used by clients to navigate them.
 
