@@ -81,31 +81,32 @@ used by clients to navigate them.
 
 ## Summary of Updates {#summary_of_updates}
 
-This document updates [@!RFC7480], [@!RFC9082], and [@!RFC9083] for the
-purposes of constraining how extensions are defined and interpreted. This document does
+This document updates RFCs 7480, 9082, and 9083 [@!STD95] by constraining how RDAP extensions are defined and interpreted. However, this document does
 not update any core RDAP requests or responses nor does it update or obsolete
 any existing RDAP extensions.
 This document gives guidance to implementations regarding the processing of RDAP extensions.
 
 This document describes the following methods for extending RDAP by registered extensions:
 
-1. JSON Names - The most common extension point for RDAP is the definition of new JSON names. Guidance for JSON names is provided in this document with regard to [@!RFC7480] and [@!RFC9083].
-1. URL Paths - New lookups and searches are defined using URL paths. This document clarifies the practice as described in [@!RFC9082].
-1. Query Strings and Parameters - Many queries use URL query strings and parameters to scope and/or enhance RDAP results. This document clarifies the practice as described in [@!RFC9082].
-1. HTTP Headers - Some extensions may use HTTP headers or header parameters not explicitly enumerated by [@!RFC7480].
-1. HTTP Status Codes - Some extensions may use HTTP status codes not explicitly enumerated by [@!RFC7480].
-1. Media Type Parameters - Some extensions may define additional media type parameters for the "application/rdap+json" media type ([@!RFC9083, section 10.1]).
-1. Object Classes - Extensions may define new types of objects to be queried. This document clarifies this method as described in [@!RFC9082] and [@!RFC9083].
+1. JSON Names: The most common RDAP extension point is the definition of new JSON names. Guidance for JSON names is provided in this document with regard to RFC 7480 and RFC 9083 [@!STD95].
+1. URL Paths: New lookups and searches are defined using URL paths. This document clarifies the practice as described in RFC 9082 [@!STD95].
+1. Query Strings and Parameters: Many queries use URL query strings and parameters to scope and/or enhance RDAP results. This document clarifies the practice described in RFC 9082 [@!STD95].
+1. HTTP Headers: Some extensions may use HTTP headers or header parameters not explicitly enumerated by RFC 7480 [@!STD95].
+1. HTTP Status Codes: Some extensions may use HTTP status codes not explicitly enumerated by RFC 7480 [@!STD95].
+1. Media Type Parameters: Some extensions may define additional media type parameters for the "application/rdap+json" media type (Section 10.1 of RFC 9083 [@!STD95]).
+1. Object Classes: Extensions may define new types of objects to be queried. This document clarifies this method as described in RFC 9082 and RFC 9083 [@!STD95].
 
 Additionally, this document updates the IANA registry practices for RDAP. See (#iana_considerations).
 
-## Document Terms
+## Definitions and Terminology
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
 "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED",
 "MAY", and "OPTIONAL" in this document are to be interpreted as
 described in BCP 14 [@!RFC2119] [@!RFC8174] when, and only when, they
 appear in all capitals, as shown here.
+
+The document makes use of the terms defined in RFCs 7480, 9082, and 9083 [@!STD95].
 
 # Extension Identifiers {#extension_identifiers}
 
