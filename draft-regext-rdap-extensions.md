@@ -989,7 +989,7 @@ equivalent structures:
       "example1_spamReputationId": 7890
     }
 !---
-Figure: Example where "example1" Replicates "example0" and Adds New Members.
+Figure: Example Where "example1" Replicates "example0" and Adds New Members.
 
 During a transition period, both extensions could be in use to have interoperability
 with clients with processing logic specific to the superseder and clients with processing logic only specific
