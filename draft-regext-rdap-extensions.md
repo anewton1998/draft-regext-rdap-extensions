@@ -1139,48 +1139,51 @@ extensions that are similarly non-compliant will not be registered.
 
 ## RDAP Extensions Registry {#rdap_extensions_registry}
 
-RFC 7480 [@STD95] defines [@iana-rdap-extensions-registry].
+RFC 7480 [@STD95] defines the "RDAP Extensions" registry [@iana-rdap-extensions-registry].
 This document does not change the purpose of this registry but does
-update the structure and procedures to be used by its expert reviewers.
+update the structure and procedures to be used by its designated experts.
 
 ### Deprecation Date
 
-IANA is instructed to add a new "Deprecation Date" field to each registration
-in the registry. This field is to remain empty unless IANA is given a date to
-place in the field. A registrant, as denoted by the contact field of the registry,
-may request of IANA to deprecate their RDAP extension. The IESG may request of the
-IANA to deprecate any RDAP extension in the registry.
+IANA is instructed to add a new "Deprecation Date" column to the "RDAP Extensions" registry.
 The "Deprecation Date" field should use the full-date ABNF rule specified in [@!RFC3339].
+The "Deprecation Date" field of a registration must be empty unless IANA is given a date to
+place in the field for that registration entry. A registrant, as denoted by the contact field of the registry,
+may request of IANA to deprecate their RDAP extension.
+The IESG may request of the IANA to deprecate any RDAP extension in the registry.
 
 IANA is requested to record the RDAP extensions "icann_rdap_response_profile_0" and
 "icann_rdap_technical_implementation_guide_0", currently marked as obsolete,
 with the deprecation date of 2025-08-21.
 
+This document requests IANA to update the reference of the "RDAP Extensions" registry
+to also list this document as an additional reference.
+
 ### Registration Procedures
 
-Extension authors are encouraged but not required to seek an informal review
+Extension authors are encouraged, but not required, to seek for an informal review
 of their extension by sending a request for review to regext@ietf.org or its
 successor.
 
-The registration template of "RDAP Extensions" registry [@iana-rdap-extensions-registry] can be found in [@!RFC7480] and is unchanged by this document.
+The registration template of the "RDAP Extensions" registry [@iana-rdap-extensions-registry] can be found in Section 8.1 of RFC 7480 [@STD95]; it is unchanged by this document.
 It is requested of the IANA that all registration requests from both IETF and non-IETF origins be copied to regext@ietf.org
 or its successor.
 
-Extensions MUST be documented in a stable, non-changing, and
+Extensions must be documented in a stable, non-changing, and
 readily available reference, in sufficient detail that
 interoperability between independent implementations is possible,
-and MUST NOT be denoted as a "work in progress" or similar description.
+and must not be denoted as a "work in progress" or similar descriptions.
 
 ### Expert Review
 
-The "RDAP Extensions" registry [@iana-rdap-extensions-registry] should have as a minimum three expert
-reviewers and ideally four or five, with one expert reviewer designated
+The "RDAP Extensions" registry [@iana-rdap-extensions-registry] should have as a minimum three designated experts
+and ideally four or five, with one expert designated
 as the "primary" expert and given the additional role of coordinating
-expert reviews.  An expert reviewer assigned to
-the review of an RDAP extension registration must have another expert
-reviewer double-check any submitted registration.
+expert reviews.  A designated expert assigned to
+the review of an RDAP extension registration request must have another designated expert
+double-check the registration request.
 
-Expert reviewers are to use the following criteria for extensions
+Designated expert have to use the following criteria for extensions
 defined in this document and [@STD95].
 The following is a non-exhaustive checklist:
 
@@ -1204,8 +1207,13 @@ As noted in (#syntax):
 * Registrations must not start with "example".
 * Registrations must not start with "draft".
 
-As expert reviewers are considered to be subject-matter experts with regard to RDAP,
+As designated experts are considered to be RDAP experts,
 they are also expected to use their good technical judgement when evaluating requests.
+
+The designated experts must use the existing regext mailing list (regext@ietf.org) or its
+successor for public discussion of registration requests. Issues discovered during the evaluation must be shared with, and can be corrected by, the
+registrant until the designated experts explicitly decide to accept
+or reject the registration request.
 
 ## RDAP JSON Values Registry {#rdap_json_values_registry}
 
@@ -1222,7 +1230,7 @@ regext@ietf.org or its successor (i.e., requests from both IETF and non-IETF ori
 
 This document does not change the "RDAP JSON Values" registry [@iana-rdap-json-values-registry] nor its purpose.
 However, this document updates the procedures for registrations and the
-processes to be used by its expert reviewers.
+processes to be used by its designated experts.
 
 In addition to the registration of values, RDAP extensions defined by
 the IETF and other IETF specifications may define additional value
@@ -1239,11 +1247,11 @@ states:
 
 All registrations should meet these requirements. However, there may be scenarios
 in which it is more appropriate for the values to follow other
-requirements, such as for values also used in other specifications or documents.
-In such cases, the registration MUST include the justification when these
+requirements such as for values also used in other documents.
+In such cases, the registration must include the justification when these
 requirements are not followed.
 
-Registrations must not contain problematic code points as defined by [@!RFC9839, section 2.2].
+Registrations must not contain problematic code points as defined in [@!RFC9839, section 2.2].
 
 Registrations containing the word "ietf" must have IETF consensus.
 
@@ -1260,23 +1268,23 @@ without processing.
 Designated experts must reject any registration that is a duplicate
 of an existing registration where a duplicate is defined as having
 the same type and value, and all registrations are to be
-considered case-insensitive.  That is, any new registration with a value
+considered case-insensitive. That is, any new registration with a value
 that is a case-variant of an existing registration value must be rejected.
 
 Definitions of new types (see above) may additionally constrain the
 format of values for those new types beyond the specification of this
 document and RFC 9083.  Definition of new types requires IETF consensus.
 
-[@iana-rdap-json-values-registry] should have as a minimum three expert reviewers
-and ideally four or five, with one expert reviewer designated as the "primary"
+[@iana-rdap-json-values-registry] should have as a minimum three designated experts
+and ideally four or five, with one expert designated as the "primary"
 expert and given the additional role of coordinating expert reviews.
-An expert reviewer assigned to the review of an RDAP
-JSON values registration must have another expert reviewer double-check any
+A designated expert assigned to the review of an RDAP
+JSON values registration must have another designated expert double-check the
 submitted registration.
 
-Expert reviewers have to use the criteria defined in Section 10.2 of RFC 9083 [@STD95].
+Designated experts have to use the criteria defined in Section 10.2 of RFC 9083 [@STD95].
 
-As expert reviewers are considered to be subject-matter experts with regard to RDAP,
+As  designated experts are considered to be RDAP experts,
 they are also expected to use their good technical judgement when evaluating requests.
 
 Issues discovered during the evaluation must be shared with, and can be corrected by, the
