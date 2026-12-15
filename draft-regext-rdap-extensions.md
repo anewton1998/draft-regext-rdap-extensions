@@ -845,7 +845,7 @@ to enable a client to signal to a server the client's preferred extensions or ve
 extensions, structures describing meta-data of extensions, discovery mechanisms
 requiring clients to obtain a priori knowledge of server capabilities, and other
 facilities that might enhance the interaction of clients and servers with regard to
-RDAP extensions. However, it is possible that future updates to the RDAP protocol,
+RDAP extensions. However, it is possible that future updates to RDAP,
 definitions of Best Current Practices, and/or the specification of new capability-enhancing
 RDAP extensions could add such features.
 
@@ -949,7 +949,7 @@ which may include the use of mechanisms described in other specifications.
 
 Some strategies using the mechanisms already defined in RDAP are
 described below. Other strategies may be feasible, including those
-possible with updates to the RDAP, definitions of Best Current
+possible with updates to RDAP, definitions of Best Current
 Practices, and/or the specification of new capability-enhancing RDAP
 extensions.
 
