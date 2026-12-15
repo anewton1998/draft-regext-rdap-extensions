@@ -718,7 +718,7 @@ servers of differing authorities.
 Extensions MAY use query parameters in scenarios where the client has
 a priori knowledge of the authoritative server to which queries are to
 be sent and will be sending queries to that server directly.
-Searches ([@!RFC9083, section 8]) are an example scenario where a
+Searches (Section 8 of RFC 9083 [@!STD95]) are an example scenario where a
 client will be operating in this way.
 
 In general, extension authors should be mindful of situations
@@ -735,7 +735,7 @@ Additionally, requiring clients
 to handle redirects at the RDAP layer adds complexity to the client in
 that additional logic must be implemented to handle redirect loops,
 parameter deconfliction, and URL encoding. The guidance given in
-[@!RFC7480, section 5.2] exists to simplify clients, especially those
+Section 5.2 of RFC 7480 [@!STD95] exists to simplify clients, especially those
 constructed with shell scripts and HTTP command-line utilities.
 
 Where extensions specify redirects, especially among servers operated
@@ -747,8 +747,8 @@ in which those servers cause a redirect loop. See (#referral_and_redirect_loops)
 It is common in the RDAP ecosystem to link from one RDAP resource to
 another, such as can be found in domain registrations in gTLD DNRs.
 These are typically conveyed in the link structure defined in
-[@!RFC9083, section 4.2] and use the "application/rdap+json" media
-type.  For example:
+Section 4.2 of RFC 9083 [@!STD95] and use the "application/rdap+json" media
+type. For example:
 
 !---
     {
@@ -758,7 +758,7 @@ type.  For example:
       "type": "application/rdap+json"
     }
 !---
-Figure: Example of a referral in a link object.
+Figure: Example of a Referral in a Link Object.
 
 Extensions MUST explicitly define any required behavioral changes to
 the processing of referrals.  If an extension does not make any
@@ -767,14 +767,14 @@ provided by referrals requires no additional processing or
 modification to use in the dereferencing of the referral.
 
 Extensions MAY define referral processing behaviors of referrals
-defined in other extensions or in [@!RFC9083].
+defined in other extensions or in RFC 9083 [@!STD95].
 
 Servers MUST NOT use multiple extensions in a response with processing
 requirements over the same referrals where clients would not
 be able to process the referrals in a deterministic way.
 
-Extensions MUST register new link relations in the [@link-relations] registry.
-The expert reviewers of this registry may require the relationship name
+Extensions MUST register new link relations in [@link-relations] registry.
+Designated expert reviewers of this registry may require the relationship name
 be prepended with "rdap-".
 
 When defining the usage of link relations, extensions MUST specify
@@ -804,11 +804,11 @@ in "exampleExt2" instead of redefining new, equivalent structures:
       "objectClassName": "autnum",
       "startAutnum": 64496,
       "endAutnum": 64497,
-      "exampleExt1_cones": [ 64498, 64499],
-      "exampleExt2_adjacents": [ 64500, 64501 ]
+      "exampleExt1_cones": [64498, 64499],
+      "exampleExt2_adjacents": [64500, 64501]
     }
 !---
-Figure: Example of an extension using another extension.
+Figure: Example of an Extension Using Another Extension.
 
 ## Extension Versioning {#versioning}
 
@@ -833,14 +833,14 @@ extension that takes the place of another:
    the successor uses an extension identifier different from the one used by the predecessor. 
 
 Compatibility of revisions and superseders with their predecessors is
-taken from the rules in [@!RFC7480], [@!RFC9082], and [@!RFC9083] regarding
+taken from the rules in RFC 7480,  RFC 9082, and RFC 9083 regarding
 the recognition of protocol elements, where a protocol element is 
 considered to be, but not limited to, JSON names, JSON values, query parameters, query paths, etc.
 Some of these rules are explicit, such as ignoring unknown query parameters and
 JSON names, while others are implicit to the operation of HTTP and JSON, such as
 when a JSON name is specified to have a specific data type.
 
-RDAP, as defined by [@!RFC7480], [@!RFC9082], and [@!RFC9083], does not have mechanisms
+RDAP [@STD95] does not have mechanisms
 to enable a client to signal to a server the client's preferred extensions or versions of
 extensions, structures describing meta-data of extensions, discovery mechanisms
 requiring clients to obtain a priori knowledge of server capabilities, and other
@@ -908,7 +908,7 @@ The following is a non-exhaustive list of other types of breaking changes:
 ### Non-breaking Changes in Revisions {#nonbreaking_changes}
 
 The following are considered non-breaking changes between a revision and
-its predecessor.
+its predecessor:
 
  - New referrals
  - New JSON members
@@ -938,7 +938,7 @@ Implementers of such changes should consider the following:
  - Whether the extension itself should define how versioning is
    handled within the extension documentation (see [@?I-D.ietf-regext-rdap-versioning] for an example of how this might work).
 
-If the predecessor and superseder can apply simultaneously to the same request or
+If a predecessor and superseder can apply simultaneously to the same request or
 response, their processing requirements MUST NOT conflict in a way that prevents
 deterministic processing. Using the rules for RDAP namespaced identifiers
 (see (#syntax)) will typically prevent identifier collisions. However, namespaces
@@ -949,7 +949,7 @@ which may include the use of mechanisms described in other specifications.
 
 Some strategies using the mechanisms already defined in RDAP are
 described below. Other strategies may be feasible, including those
-possible with updates to the RDAP protocol, definitions of Best Current
+possible with updates to the RDAP, definitions of Best Current
 Practices, and/or the specification of new capability-enhancing RDAP
 extensions.
 
@@ -975,7 +975,7 @@ Take for example this RDAP response for "example0":
 Figure: Example with "example0_malwareReputationId".
 
 A superseder may define the same functionality with
-equivalent structures.
+equivalent structures:
 
 !---
     {
@@ -989,7 +989,7 @@ equivalent structures.
       "example1_spamReputationId": 7890
     }
 !---
-Figure: Example where "example1" replicates "example0" and adds new members.
+Figure: Example where "example1" Replicates "example0" and Adds New Members.
 
 During a transition period, both extensions could be in use to have interoperability
 with clients with processing logic specific to the superseder and clients with processing logic only specific
@@ -1009,7 +1009,7 @@ to the predecessor.
       "example1_spamReputationId": 7890
     }
 !---
-Figure: Example where "example0" and "example1" both have "malwareReputationId".
+Figure: Example Where "example0" and "example1" Both Have "malwareReputationId".
 
 A non-overlapping superseder may replicate all the functionality of the predecessor,
 or it may replicate only parts of the predecessor. The specification for a superseder MUST
@@ -1037,7 +1037,7 @@ previous extension. For example:
       "example1_spamReputationId": 7890
     }
 !---
-Figure: Example where "example0" is required and "example1" adds the new member.
+Figure: Example Where "example0" is Required and "example1" Adds a New Member.
 
 And at some future time, another overlapping superseder such as "example9" may no longer
 need the function provided by "example0" and may cease to reference it.
@@ -1078,12 +1078,12 @@ and non-changing and MUST NOT be denoted as a "work in progress"
 or similar description.
 3. Extension specifications MUST NOT define request and response
 exchanges over an unencrypted HTTP connection. Extensions
-should also be compliant with the security considerations of [@!RFC7481].
+should also be compliant with the security considerations of RFC 7481.
 4. Extension specifications MUST NOT forbid the use of RDAP services over IPv6.
 5. The use of the various RDAP extension points, as described in (#summary_of_updates),
 should be clearly delineated.
 
-Extension specifications should also consider if [@!RFC9839, section 2.2] is
+Extension specifications should also consider if [Section 2.2 of @!RFC9839] is
 applicable to the JSON data conveyed by the extension.
 
 When generically describing interactions with other extensions, specifications
@@ -1099,13 +1099,12 @@ Though RDAP gives each extension its own namespace, the definition of
 an extension may reuse definitions found in the base RDAP
 specification or in any other registered extension.
 
-[@!RFC9083] notes that the extension identifiers provide a "hint" to
+RFC 9083 notes that the extension identifiers provide a "hint" to
 the client as to how to interpret the response. This wording does not
 intentionally restrict the extension to defining only JSON values
 within the extension's namespace.  Therefore, an extension may define
 the use of its own JSON values together with the use of JSON values
-from other extensions or RDAP specifications. As with the
-[@icann-profile] and [@nro-profile] extensions, the extension may 
+from other extensions or RDAP specifications. As with [@icann-profile] and [@nro-profile] extensions, the extension may 
 simply signal policy applied to previously defined RDAP structures
 (see (#profiles)).
 
