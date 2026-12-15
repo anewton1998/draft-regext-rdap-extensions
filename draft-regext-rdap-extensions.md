@@ -659,17 +659,18 @@ or media type parameters MUST have IETF consensus.
 
 ## Redirects {#redirects_implementer}
 
-[@!RFC7480] describes the use of redirects in RDAP. Redirects are
+RFC 7480 [@!STD95] describes the use of redirects in RDAP. Redirects are
 prominent in the discovery of authoritative RIR servers, as the
-process outlined in [@!RFC9224], which uses IANA allocations, does not
+process outlined in RFC 9224 [@!STD95], which uses IANA allocations, does not
 account for transfers of resources between RIRs.
-[@!RFC7480, section 4.3] instructs servers to ignore unknown query parameters, where
+
+Section 4.3 of RFC 7480 [@!STD95] instructs servers to ignore unknown query parameters, where
 "unknown" generally means no defined implementation behavior. As it
 relates to issuing URLs for redirects, servers MUST NOT blindly copy
 query parameters from a request to a redirect URL as query parameters
 may contain sensitive information, such as security credentials, not
 relevant to the target server of the URL. Following the advice in
-[@!RFC7480], servers MUST only place query parameters in redirect URLs
+RFC 7480 [@!STD95], servers MUST only place query parameters in redirect URLs
 when it is known by the origin server (the server issuing the
 redirect) that the target server (the server referenced by the
 redirect) can process the query parameter and is a proper target for
@@ -688,11 +689,11 @@ is detected. Servers MUST NOT issue responses that cause referral loops.
 ## Interpretation of IANA Registry Values
 
 RDAP clients SHOULD match values of "rdapConformance" array with the
-values in the [@iana-rdap-extensions-registry] using case-insensitive
+values in [@iana-rdap-extensions-registry] using case-insensitive
 matching to handle server implementations incorrectly using the wrong
 case. Servers MUST use the registered values.
 
-RDAP clients SHOULD match values in the [@iana-rdap-json-values-registry]
+RDAP clients SHOULD match values in [@iana-rdap-json-values-registry]
 using case-insensitive matching to handle scenarios in which servers
 incorrectly use the wrong case. Servers MUST use the case of the registered values.
 
