@@ -1139,7 +1139,7 @@ extensions that are similarly non-compliant will not be registered.
 
 ## RDAP Extensions Registry {#rdap_extensions_registry}
 
-[@!RFC7480] defines [@iana-rdap-extensions-registry].
+RFC 7480 [@STD95] defines [@iana-rdap-extensions-registry].
 This document does not change the purpose of this registry but does
 update the structure and procedures to be used by its expert reviewers.
 
@@ -1162,8 +1162,8 @@ Extension authors are encouraged but not required to seek an informal review
 of their extension by sending a request for review to regext@ietf.org or its
 successor.
 
-The registration template of this registry is found in [@!RFC7480] and is unchanged by this document.
-It is requested of the IANA that all registrations from both IETF and non-IETF origins be copied to regext@ietf.org
+The registration template of "RDAP Extensions" registry [@iana-rdap-extensions-registry] can be found in [@!RFC7480] and is unchanged by this document.
+It is requested of the IANA that all registration requests from both IETF and non-IETF origins be copied to regext@ietf.org
 or its successor.
 
 Extensions MUST be documented in a stable, non-changing, and
@@ -1173,7 +1173,7 @@ and MUST NOT be denoted as a "work in progress" or similar description.
 
 ### Expert Review
 
-The RDAP Extensions Registry should have as a minimum three expert
+The "RDAP Extensions" registry [@iana-rdap-extensions-registry] should have as a minimum three expert
 reviewers and ideally four or five, with one expert reviewer designated
 as the "primary" expert and given the additional role of coordinating
 expert reviews.  An expert reviewer assigned to
@@ -1181,7 +1181,7 @@ the review of an RDAP extension registration must have another expert
 reviewer double-check any submitted registration.
 
 Expert reviewers are to use the following criteria for extensions
-defined in this document, [@!RFC7480], [@!RFC9082], and [@!RFC9083].
+defined in this document and [@STD95].
 The following is a non-exhaustive checklist:
 
 1. Does the extension define an extension identifier following the naming
@@ -1199,54 +1199,55 @@ existing registration (see (#syntax))?
 
 As noted in (#syntax):
 
-* Any new registration that is a case-variant of an existing registration MUST be rejected.
-* Any registration containing the word "ietf" MUST have IETF consensus.
-* Registrations MUST NOT start with "example".
-* Registrations MUST NOT start with "draft".
+* Any new registration that is a case-variant of an existing registration must be rejected.
+* Any registration containing the word "ietf" must have IETF consensus.
+* Registrations must not start with "example".
+* Registrations must not start with "draft".
 
 As expert reviewers are considered to be subject-matter experts with regard to RDAP,
 they are also expected to use their good technical judgement when evaluating requests.
 
 ## RDAP JSON Values Registry {#rdap_json_values_registry}
 
-[@!RFC9083, section 10.2] defines the [@iana-rdap-json-values-registry].
+Section 10.2 of RFC 9083 [@STD95] created the "RDAP JSON Values" registry [@iana-rdap-json-values-registry].
 This registry contains values to be used in the JSON values of RDAP responses.
 
 ### Registration Procedures
 
 Registrations into this registry may occur in IETF-defined RDAP extensions
 or via requests to the IANA. Authors of RDAP extensions not defined by the
-IETF MAY register values in this registry via requests to the IANA. IANA
+IETF may register values in this registry via requests to the IANA. IANA
 is requested to send a copy of all requests to
 regext@ietf.org or its successor (i.e., requests from both IETF and non-IETF origins).
 
-This document does not change the [@iana-rdap-json-values-registry] nor its purpose.
-However, this document does update the procedures for registrations and the
+This document does not change the "RDAP JSON Values" registry [@iana-rdap-json-values-registry] nor its purpose.
+However, this document updates the procedures for registrations and the
 processes to be used by its expert reviewers.
 
 In addition to the registration of values, RDAP extensions defined by
-the IETF and other IETF specifications MAY define additional value
-types (the "type" field).  These specifications MUST describe the
+the IETF and other IETF specifications may define additional value
+types (the "type" field).  These specifications must describe the
 specific JSON field to be used for each new value type.
 
-[@!RFC9083, section 10.2] defines the criteria for the values. Of these, criteria two
+Section 10.2 of RFC 9083 [@STD95] defines the criteria for the values. Of these, criteria two
 states:
 
+{: quote}
 > Values must be strings. They should be multiple words separated by single
 > space characters. Every character should be lowercased. If possible, every
 > word should be given in English and each character should be US-ASCII.
 
-All registrations SHOULD meet these requirements. However, there may be scenarios
+All registrations should meet these requirements. However, there may be scenarios
 in which it is more appropriate for the values to follow other
 requirements, such as for values also used in other specifications or documents.
 In such cases, the registration MUST include the justification when these
 requirements are not followed.
 
-Registrations MUST NOT contain problematic code points as defined by [@!RFC9839, section 2.2].
+Registrations must not contain problematic code points as defined by [@!RFC9839, section 2.2].
 
-Registrations containing the word "ietf" MUST have IETF consensus.
+Registrations containing the word "ietf" must have IETF consensus.
 
-Registrations MUST NOT start with "example" because these JSON values
+Registrations must not start with "example" because these JSON values
 are reserved for use as examples in documentation.
 
 In all cases, it should be understood that additional registrations of RDAP JSON values occurring
@@ -1256,15 +1257,15 @@ without processing.
 
 ### Expert Review
 
-Designated experts MUST reject any registration that is a duplicate
+Designated experts must reject any registration that is a duplicate
 of an existing registration where a duplicate is defined as having
 the same type and value, and all registrations are to be
 considered case-insensitive.  That is, any new registration with a value
-that is a case-variant of an existing registration value MUST be rejected.
+that is a case-variant of an existing registration value must be rejected.
 
-Definitions of new types (see above) MAY additionally constrain the
+Definitions of new types (see above) may additionally constrain the
 format of values for those new types beyond the specification of this
-document and [@!RFC9083].  Definition of new types requires IETF consensus.
+document and RFC 9083.  Definition of new types requires IETF consensus.
 
 [@iana-rdap-json-values-registry] should have as a minimum three expert reviewers
 and ideally four or five, with one expert reviewer designated as the "primary"
@@ -1273,9 +1274,14 @@ An expert reviewer assigned to the review of an RDAP
 JSON values registration must have another expert reviewer double-check any
 submitted registration.
 
-Expert reviewers are to use the criteria defined in [@!RFC9083, section 10.2].
+Expert reviewers have to use the criteria defined in Section 10.2 of RFC 9083 [@STD95].
+
 As expert reviewers are considered to be subject-matter experts with regard to RDAP,
 they are also expected to use their good technical judgement when evaluating requests.
+
+Issues discovered during the evaluation must be shared with, and can be corrected by, the
+registrant until the designated experts explicitly decide to accept
+or reject the registration request.
 
 # Security Considerations {#security_considerations}
 
