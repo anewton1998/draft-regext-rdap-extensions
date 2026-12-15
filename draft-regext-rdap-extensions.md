@@ -112,14 +112,13 @@ The document makes use of the terms defined in RFCs 7480, 9082, and 9083 [@!STD9
 
 ## Purpose {#purpose}
 
-[@!RFC7480, section 6] describes the identifier used to signify RDAP
-extensions and the IANA registry ([@iana-rdap-extensions-registry]) into which RDAP extensions are to be
-registered.
+Section 6 of RFC 7480 [@!STD95] describes identifiers used to signify RDAP
+extensions (called, extension identifiers). In addition, Section 8.1 of RFC 7480 [@!STD95] creates the IANA registry ([@iana-rdap-extensions-registry]) used for RDAP extensions.
 
 When in use in RDAP, extension identifiers are prepended to URL path
 segments, URL query parameters, and JSON object member names.
-They are also included in the "rdapConformance" array ([@!RFC9083, section 4.1]) member of each
-response that relies on the
+RDAP extension identifiers are also included in the "rdapConformance" array (Section 4.1 of RFC 9083 [@!STD95]) member of each
+response that relies upon the
 extension, so that clients can determine the extensions being used by
 the server for that response.  The "/help" query returns a response with an
 "rdapConformance" member containing the identifiers for all extensions
@@ -137,25 +136,25 @@ and/or responses, extensions can also be used to signal server policy
 (for example, specifying the conditions of use for existing response
 structures). Extensions that signal server
 policy are called "profiles". Profile extensions are often used
-by a class of RDAP server operators, such as the [@icann-profile] used
-by gTLD registries and registrars and the [@nro-profile] used by RIRs.
+by a class of RDAP server operators, such as [@icann-profile] used
+by Generic Top-Level Domain (gTLD) registries and registrars and [@nro-profile] used by RIRs.
 
-Profile extensions MAY do the following:
+Profile extensions MAY:
 
 * Specify the required use of specific extensions (and versions thereof) and their usage.
-* Specify specific optional or required queries, object classes, or JSON structures defined in [@!RFC9082] and [@!RFC9083].
-* Limit, restrict, or require the values of specific data in queries and responses defined in [@!RFC9082] and [@!RFC9083].
+* Specify specific optional or required queries, object classes, or JSON structures defined in RFC 9082 and RFC 9083 [@!STD95].
+* Limit, restrict, or require the values of specific data in queries and responses defined in RFC 9082 and RFC 9083 [@!STD95].
 
-Profiles MUST NOT define new protocol elements.
+Profiles MUST NOT define new RDAP protocol elements.
 
 Some profile extensions exist to denote the usage of values placed into an
 IANA registry, such as the IANA RDAP registries, or the usage of
 extensions for specifications used in RDAP responses, such as extended
 vCard/jCard properties.
 
-For example, an extension may be used to signal desired processing of
+Figure 1 provides an example to illustrate how an extension may be used to signal desired processing of
 a "rel" attribute in a "links" array, where the "rel" value is
-registered in the [@link-relations]:
+registered in [@link-relations].
 
 !---
     {
@@ -175,7 +174,7 @@ registered in the [@link-relations]:
       ]
     }
 !---
-Figure: Example of "sideways" link relation.
+Figure 1: Example of "sideways" Link Relation.
 
 Profile extensions 
 leverage the appearance of their identifier in the "rdapConformance"
@@ -184,38 +183,38 @@ Profile extensions that mandate the implementation of another
 extension MUST require that the implementers include the extension
 identifier for that other extension in the "rdapConformance" array.
 
-[@!RFC7480] mandates the implementation of HTTPS but does not mandate
+Section 7 of RFC 7480 [@!STD95] mandates support of HTTPS but does not mandate
 its use. Some profile extensions, especially those used by classes of
 server operators, specify the required use of HTTPS and disallow the
 use of unencrypted HTTP. Similarly, some profile extensions specify
 the availability of service over IPv6.
 
-As described above, these characteristics are not exclusive to profile
-extensions and may be found in extensions defining new queries, JSON, and
+These characteristics are not exclusive to profile
+extensions and may be found in extensions defining new queries, JSON member names, and
 other RDAP extension points (see (#summary_of_updates)).
 
 ### Multiple Identifiers in Single Extension
 
-Extension specifications MAY define more than one extension identifier.
+An extension specification MAY define more than one extension identifier.
 The server MUST list all extension identifiers used to generate a response
 in the "rdapConformance" array. The server MUST list all supported
 extension identifiers in the "rdapConformance" array of a response to a "/help" request.
 
 ## Syntax {#syntax}
 
-In brief, [@!RFC7480, section 6] specifies that RDAP extension
+In brief, Section 6 of RFC 7480 [@!STD95] specifies that RDAP extension
 identifiers start with a US-ASCII alphabetic character, may contain
 US-ASCII alphanumeric characters and "_" (underscore) characters,
 and should not begin with "xml". This formulation was chosen to
 allow compatibility with variable names in programming languages
-and transliteration with XML. [@!RFC9083, section 2.1] applies the
+and transliteration with XML. Section 2.1 of RFC 9083 [@!STD95] applies the
 same limits to JSON member names.
 
-RDAP extension identifiers have no explicit structure, and are opaque
+RDAP extension identifiers have no explicit structure; extension identifiers are opaque
 insofar as no inner-meaning can be "seen" in them.
 
 RDAP extensions MUST NOT define an extension identifier that is
-identical to an existing extension identifier, or identical to the
+identical to an existing extension identifier or identical to the
 part of an existing extension identifier that precedes any of its
 underscore characters. For example, if there were a pre-existing
 identifier of "example1_bar", another extension could not define the
@@ -223,14 +222,23 @@ identifier "example1". However, an extension could define
 "exampleThing" if there were a pre-existing definition of
 "exampleThingOther", and vice versa.
 
-This document updates the guidance of [@!RFC7480] regarding underscore
+This document updates the guidance of RFC 7480 [@!STD95] regarding underscore
 characters: RDAP extensions MUST NOT use an underscore character in
 their RDAP extension identifier. Because an extension identifier is
-joined to path segments, query parameter names, and JSON member names
+joined to URI path segments, query parameter names, and JSON member names
 with an underscore, an identifier that itself contains an underscore
 could be mistaken for one of those names. Implementers should be
 aware that existing extension identifiers do contain underscore
 characters.
+
+RFC 7480 [@!STD95] does not explicitly state that extension identifiers are
+case-sensitive. This document clarifies the formulation in Section 6 of RFC 7480 [@!STD95]
+to explicitly note that extension identifiers are case-sensitive, and
+extension identifiers MUST NOT be registered where a new identifier is
+a mixed-case version of an existing identifier (see (#rdap_extensions_registry)). For example, given
+"lunarNIC" is already registered as an identifier, then a new registration
+with "lunarNic" (note the lowercase "ic" in "Nic") would not be
+allowed.
 
 Extension identifiers containing the word "ietf" in any mixed capitalization
 MUST have IETF consensus.
@@ -241,27 +249,19 @@ identifiers are reserved for use as examples in documentation.
 Extension identifiers starting with "draft" are reserved for descriptions of works in-progress
 and MUST NOT be registered in [@iana-rdap-extensions-registry].
 
-[@!RFC7480] does not explicitly state that extension identifiers are
-case-sensitive.  This document clarifies the formulation in [@!RFC7480]
-to explicitly note that extension identifiers are case-sensitive, and
-extension identifiers MUST NOT be registered where a new identifier is
-a mixed-case version of an existing identifier (see (#rdap_extensions_registry)). For example, given
-"lunarNIC" is already registered as an identifier, then a new registration
-with "lunarNic" (note the lowercase "ic" in "Nic") would not be
-allowed.
-
 ### Bare Extension Identifiers
 
 A "bare" extension identifier is one that is used without a prefix
 (e.g., "exampleExt" instead of "exampleExt_author").
 
-[@!RFC7480, section 6] establishes the ABNF "name" rule for
+Section 6 of RFC 7480 [@!STD95] establishes the ABNF "name" rule for
 "prefixes used in JSON data serialization and URI path segments"
 as well as for "production of JSON names".
 
-[@!RFC9083, section 2.1] states the following when using the names of
+Section 2.1 of RFC 9083 [@!STD95] states the following when using the names of
 JSON members:
 
+{: quote}
 >  Clients of these JSON responses SHOULD ignore unrecognized JSON
 >  members in responses.  Servers can insert members into the JSON
 >  responses, which are not specified in this document, but that does
@@ -273,21 +273,21 @@ JSON members:
 >  specification of the JSON member, and failure to use one could
 >  cause an implementer to assume the server is erroneously using a
 >  name from this specification.  This allowance does not apply to
->  jCard [@!RFC7095] objects.  The full JSON name (the prefix plus the
+>  jCard [RFC7095] objects.  The full JSON name (the prefix plus the
 >  underscore plus the meaningful name) SHOULD adhere to the
 >  character and name limitations of the prefix registry described in
->  [@!RFC7480].  Failure to use these limitations could result in
+>  [RFC7480].  Failure to use these limitations could result in
 >  slower adoption as these limitations have been observed to aid
 >  some client programming models.
 
-Despite this, some RDAP extensions define only one JSON value and do
-not prefix it with their RDAP extension identifier, instead using the
+However, some RDAP extensions define only one JSON value and do
+not prefix it with their RDAP extension identifier. Instead, these extensions use the
 extension identifier as the JSON name for that JSON value.  That is,
 the extension identifier is used "bare" and not appended with an
 underscore character and subsequent names.
 
 Consider the example in (#child_json_values). Using the bare extension identifier pattern,
-that example could be written as:
+that example could be written as depicted in Figure 2.
 
 !---
     {
@@ -315,18 +315,18 @@ that example could be written as:
       }
     }
 !---
-Figure: Example of a bare identifier.
+Figure 2: Example of a Bare Identifier.
 
-While [@!RFC9083] is specific to JSON, the use of a bare extension identifier also applies
-to other identifiers of RDAP extensions (see [@!RFC7480]), such as query parameters and object class names.
+While RFC 9083 [@!STD95] is specific to JSON, the use of a bare extension identifier also applies
+to other identifiers of RDAP extensions (see RFC 7480 [@!STD95]), such as query parameters and object class names.
 Identifiers of an RDAP extension which need a prefix to avoid name collision with identifiers
-of other RDAP extensions or RDAP as specified in [@!RFC7480], [@!RFC9082], and [@!RFC9083] are
+of other RDAP extensions or RDAP as specified in [@!STD95] are
 referred to as namespaced identifiers.
 
-Usage of a bare extension identifier conflicts with the guidance in [@!RFC9083, section 2.1]
-and the intended usage of extension identifiers specified in [@!RFC7480, section 6].
+Usage of a bare extension identifier conflicts with the guidance in Section 2.1 of RFC 9083 [@!STD95]
+and the intended usage of extension identifiers specified in Section 6 of RFC 7480 [@!STD95].
 Previously, extension authors have used this pattern when only one query path, JSON name,
-and/or object class is being defined by the extension.
+and/or object class is being defined by an extension.
 
 Implementation experience has shown that an extension using a bare identifier can be interoperable,
 though more difficult to process and parse in some instances. Furthermore, prefixed identifiers
@@ -340,7 +340,7 @@ Implementers should be aware that some existing extensions use bare extension id
 
 ### Usage in Paths {#usage_in_paths}
 
-[@!RFC9082, section 5] describes the use of extension identifiers in
+Section 5 of RFC 9082 [@!STD95] describes the use of extension identifiers in
 formulating URLs for RDAP queries. The extension identifiers are
 to be prepended to the path segments they use. For example, if an
 extension uses the identifier "exampleExt", then the path segments used in
@@ -351,16 +351,15 @@ would be like so:
     https://base.example/exampleExt_fizz
     https://base.example/exampleExt_fazz
 
-While [@!RFC9082] describes the extension identifier as a prepended
+While RFC 9082 [@!STD95] describes the extension identifier as a prepended
 string to a path segment, it does not describe the usage of the
 extension identifier as a path segment.
 
 Extensions defining new URL paths MUST explicitly define the expected
 responses for each new URL path. New URL paths may return existing
-object classes or search results as defined in [@!RFC9083], object
+object classes or search results as defined in RFC 9083 [@!STD95] , object
 classes or search results defined by the extension (see
-(#object_classes_in_extensions) and (#search_results_in_extensions)
-below), or object classes or search results from other extensions.
+(#object_classes_in_extensions) and (#search_results_in_extensions)), or object classes or search results from other extensions.
 
 Additionally, RDAP extensions MUST NOT append a path segment to an
 existing path segment as this practice increases the likelihood of collisions
@@ -369,22 +368,22 @@ with the queries defined by an extension (e.g., extension "example2" defining
 
 ### Usage in Query Parameters {#usage_in_query_parameters}
 
-Although [@!RFC9082] describes the use of URL query strings, it does
-not define their use with extensions. [@!RFC7480] instructs servers to
+Although RFC 9082 [@!STD95] describes the use of URL query strings, it does
+not define their use with extensions. RFC 7480 [@!STD95] instructs servers to
 ignore unknown query parameters, where a query parameter is defined
 as an explicitly named value in a query string. Therefore, the use
 of query parameters, whether prefixed with an extension identifier or
-not, is not specified by [@!RFC9082] and [@!RFC7480].
+not, is not specified by RFC 7480 and RFC 9082 [@!STD95].
 
-Furthermore, [@!RFC3986] and [@!RFC9110] do not define the name=value
+Furthermore, [@!RFC3986] and [@!RFC9110] do not define the `name=value`
 pair format of a query string. This is defined in [@!WHATWG].
 
-Despite this, there are several extensions that do specify query
-parameters. This document updates [@!RFC9082] by specifying the use
+However, there are several extensions that do specify query
+parameters. This document updates RFC 9082 [@!STD95] by specifying the use
 of query strings in extensions.
 
 When an RDAP extension defines the use of query strings as a set
-of query parameters, they are to follow the form for the form-urlencoded
+of query parameters, these parameters have to follow the form for the form-urlencoded
 media type as defined in [@!WHATWG]. The query
 parameter names MUST be constructed in the same manner as URL path
 segments (that is, extension identifier + '_' + parameter name).
@@ -396,7 +395,7 @@ parameters.
 
 RDAP extensions MAY define other forms of URL query strings, but they
 will be incompatible with RDAP extensions using query parameters and the
-searches defined in [@!RFC9083]. The reverse is also true:
+searches defined in RFC 9082 [@!STD95]. The reverse is also true:
 RDAP extensions using query parameters will be incompatible with extensions
 using other forms of URL query strings.
 
@@ -404,7 +403,7 @@ using other forms of URL query strings.
 
 ### Basic Requirements {#usage_in_responses}
 
-[@!RFC9083, section 2] describes the use of extension identifiers in
+Section 2 of RFC 9083 [@!STD95] describes the use of extension identifiers in
 the JSON returned by RDAP servers. Just as in URLs, the extension
 identifier is prepended to JSON names to create a namespace so that
 the JSON name from one extension will not collide with the JSON name
@@ -412,11 +411,12 @@ from another extension.
 
 [@!RFC9083] states:
 
+{: quote}
 > Clients of these JSON responses SHOULD ignore unrecognized JSON members in responses.
 
 This document updates this guidance: clients MUST ignore unknown JSON names.
 
-The example given in [@!RFC9083], which incorrectly omits the "rdapConformance" array
+The example given in Section 2 of RFC 9083 [@!STD95], which incorrectly omits the "rdapConformance" array
 and "objectClassName" string, is as follows:
 
 !---
@@ -446,10 +446,10 @@ In the example above, the extension identified by "lunarNIC" is prepended
 to the member names of both a JSON string ("lunarNic_beforeOneSmallStep")
 and a JSON array ("lunarNIC_harshMistressNotes").
 
-As [@!RFC9083, section 4.1] requires the use of the "rdapConformance"
+As Section 4.1 of RFC 9083 [@!STD95] requires the use of the "rdapConformance"
 data structure, and the "objectClassName" string is required of all
 object class instances, a complete example based on the example from
-[@!RFC9083] would be:
+RFC 9083 would be:
 
 !---
     {
@@ -478,7 +478,7 @@ object class instances, a complete example based on the example from
       ]
     }
 !---
-Figure: Corrected example from RFC 9083.
+Figure: Corrected Example from RFC 9083.
 
 ### Child JSON Values {#child_json_values}
 
@@ -513,16 +513,16 @@ The following example shows this use with a JSON object:
       }
     }
 !---
-Figure: Usage of child JSON members.
+Figure: Usage of Child JSON Members.
 
-Here the JSON name "exampleExt_author" will separate the JSON from other
+In this example, the JSON name "exampleExt_author" will separate the JSON from other
 extensions that may have an "author" structure. But the JSON contained
 within "exampleExt_author" need not be prepended, as collision is
 avoided by the use of "exampleExt_author".
 
 ### Object Classes in Extensions {#object_classes_in_extensions}
 
-As described in [@!RFC9082] and (#usage_in_requests), an extension may
+As described in RFC 9082 [@!STD95] and (#usage_in_requests), an extension may
 define new paths in URLs.  If the extension describes the behavior of
 an RDAP query using that path to return an instance of a new class of
 RDAP object, the JSON names are not required to be prepended with the
@@ -548,12 +548,12 @@ JSON names:
       }
     }
 !---
-Figure: Example object class name with extension identifier.
+Figure: Example Object Class Name with Extension Identifier.
 
 Extension authors are encouraged to use the "camel case" style described
 in (#camel_casing).
 
-Though "objectClassName" is a string and [@!RFC9083] does
+Though "objectClassName" is a string and RFC 9083 [@!STD95] does
 define one object class name with a space separator (i.e., "ip
 network"), this document disallows further use of
 a space character in object class names. Extensions MUST NOT define
@@ -562,7 +562,7 @@ requires URL-encoding.
 
 ### Search Results in Extensions {#search_results_in_extensions}
 
-As described in [@!RFC9082] and (#usage_in_requests), an extension may define
+As described in RFC 9082 [@!STD95] and (#usage_in_requests), an extension may define
 new paths in URLs.  If the extension describes the behavior of an
 RDAP query using the path to return an RDAP search result for a
 new object class, the JSON name of the search result MUST be
@@ -599,14 +599,15 @@ string as defined in (#object_classes_in_extensions).  For example:
       ]
     }
 !---
-Figure: Example search result name with extension identifier.
+Figure: Example Search Result Name with Extension Identifier.
 
 ### rdapConformance Population
 
-[@!RFC9083, section 4.1] offers the following guidance on including
+Section 4.1 of RFC 9083 [@!STD95] offers the following guidance on including
 extension identifiers in the "rdapConformance" member of an RDAP
 response:
 
+{: quote}
 > A response to a "help" request will include identifiers for all of
 > the specifications supported by the server. A response to any
 > other request will include only identifiers for the specifications
@@ -623,12 +624,12 @@ content within the JSON, which includes profile extension identifiers (see (#pro
 Each extension identifier MUST be free from conflict with the other identifiers
 with respect to their syntax and semantics.
 
-Note that this document does not update the guidance from [@!RFC9083, section 4.1]
+Note that this document does not update the guidance from Section 4.1 of RFC 9083 [@!STD95]
 regarding "/help" responses and the "rdapConformance" array.
 
 ### Camel Casing {#camel_casing}
 
-The styling convention used in [@!RFC9083] for JSON names is often
+The styling convention used in RFC 9083 [@!STD95] for JSON names is often
 called "camel casing", in reference to the hump of a camel. In this
 style, the first letter of every word, except the first word,
 composing a name is capitalized.  This convention was adopted to
@@ -643,7 +644,7 @@ Extensions MAY require the use of specific HTTP headers but
 MUST NOT redefine their meanings.
 
 Extensions MAY require the use of HTTP status codes not explicitly enumerated
-in [@!RFC7480]. However, extensions MUST NOT redefine the meaning of any HTTP
+in RFC 7480 [@!STD95]. However, extensions MUST NOT redefine the meaning of any HTTP
 status codes in [@http-status-codes].
 
 Extensions MAY define new media type parameters for the "application/rdap+json" media
