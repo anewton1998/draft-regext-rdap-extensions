@@ -1295,11 +1295,11 @@ or reject the registration request.
 
 (#usage_in_query_parameters) describes the usage of query parameters and (#redirects_author) describes
 the restrictions extensions must follow to use them.
-[@!RFC7480, section 4.3] instructs servers to ignore
+Section 4.3 of RFC 7480 [@STD95] instructs servers to ignore
 unknown query parameters. As it relates to issuing URLs for redirects, servers
 MUST NOT blindly copy query parameters from a request to a redirect URL as
 query parameters may contain sensitive information, such as security credentials
-or tracking information, not relevant to the target server of the URL. Following the advice in [@!RFC7480],
+or tracking information, not relevant to the target server of the URL. Following the advice in RFC 7480 [@STD95],
 servers MUST only place query parameters in redirect URLs when it is known
 by the origin server (the server issuing the redirect) that the target server
 (the server referenced by the redirect) can process the query parameter and the
