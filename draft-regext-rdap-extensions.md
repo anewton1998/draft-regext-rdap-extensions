@@ -56,7 +56,7 @@ Domain Name Registries (DNRs), Regional Internet Registries
 RDAP queries are defined in RFC 9082 [@!STD95] while RDAP responses are defined
 in RFC 9083 [@!STD95].
 
-RDAP supports means to define extensions to queries found in
+RDAP supports means to define extensions for queries found in
 RFC 9082 [@!STD95], new queries not found in RFC 9082 [@!STD95], for responses 
 found in RFC 9083 [@!STD95], and new responses not found in RFC 9083 [@!STD95]. RDAP extensions are
 also described in RFC 7480 [@!STD95].
