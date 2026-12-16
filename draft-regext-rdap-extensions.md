@@ -8,10 +8,10 @@ updates = [7480, 9082, 9083]
 
 [seriesInfo]
 name = "Internet-Draft"
-value = "draft-ietf-regext-rdap-extensions-20"
+value = "draft-ietf-regext-rdap-extensions-21"
 stream = "IETF"
 status = "standard"
-date = 2026-12-14T00:00:00Z
+date = 2026-12-16T00:00:00Z
 
 [[author]]
 initials="A."
@@ -409,7 +409,7 @@ identifier is prepended to JSON names to create a namespace so that
 the JSON name from one extension will not collide with the JSON name
 from another extension.
 
-[@!RFC9083] states:
+RFC 9083 [@!STD95] states:
 
 {: quote}
 > Clients of these JSON responses SHOULD ignore unrecognized JSON members in responses.
