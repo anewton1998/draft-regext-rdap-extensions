@@ -840,7 +840,7 @@ Some of these rules are explicit, such as ignoring unknown query parameters and
 JSON names, while others are implicit to the operation of HTTP and JSON, such as
 when a JSON name is specified to have a specific data type.
 
-RDAP [@STD95] does not have mechanisms
+RDAP [@!STD95] does not have mechanisms
 to enable a client to signal to a server the client's preferred extensions or versions of
 extensions, structures describing meta-data of extensions, discovery mechanisms
 requiring clients to obtain a priori knowledge of server capabilities, and other
