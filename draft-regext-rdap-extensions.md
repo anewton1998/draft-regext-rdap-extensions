@@ -1,5 +1,5 @@
 %%%
-Title = "RDAP Extensions"
+Title = "Registration Data Access Protocol (RDAP) Extensions"
 area = "Applications and Real-Time Area (ART)"
 workgroup = "Registration Protocols Extensions (regext)"
 abbrev = "rdap-extensions"
@@ -41,61 +41,64 @@ email = "tomh@apnic.net"
 
 .# Abstract
 
-This document describes, clarifies and further specifies the usage of extensions in RDAP.
+This document describes, clarifies, and further specifies the usage of extensions in Registration Data Access Protocol (RDAP).
+
+This document updates RFCs 7480, 9082, and 9083.
 
 {mainmatter}
 
 # Background
 
-The Registration Data Access Protocol (RDAP) defines a uniform protocol
+The Registration Data Access Protocol (RDAP) [@!STD95] defines a uniform protocol
 for accessing data from Internet operations registries, specifically
 Domain Name Registries (DNRs), Regional Internet Registries
 (RIRs), and other registries in the Internet Number Registry System (INRS).
-RDAP queries are defined in [@!RFC9082] and RDAP responses are defined
-in [@!RFC9083].
+RDAP queries are defined in RFC 9082 [@!STD95] while RDAP responses are defined
+in RFC 9083 [@!STD95].
 
-RDAP contains a means to define extensions to queries found in
-[@!RFC9082], new queries not found in [@!RFC9082], for responses 
-found in [@!RFC9083], and new queries not found in [@!RFC9083]. RDAP extensions are
-also described in [@!RFC7480]. This document describes the
+RDAP supports means to define extensions for queries found in
+RFC 9082 [@!STD95], new queries not found in RFC 9082 [@!STD95], for responses 
+found in RFC 9083 [@!STD95], and new responses not found in RFC 9083 [@!STD95]. RDAP extensions are
+also described in RFC 7480 [@!STD95].
+
+This document describes the
 requirements for RDAP extension definition and use, clarifying
 ambiguities and defining additional semantics and options that were
 previously implicit or under-specified, and places some constraints
-on the definition of RDAP extensions to prevent collisions with
+on the definition of future RDAP extensions to prevent collisions with
 various extension mechanisms.
 
 As deployed, RDAP is an ecosystem of servers operated by separate
 authorities of information, where information is interlinked from
 one authority to another. Bootstrap servers issue HTTP redirects to
-authoritative TLD and RIR servers, and those servers may directly refer
+authoritative Top-Level Domain (TLD) and RIR servers, which may directly refer
 to information held by domain registrars or other Internet Number
 registries. Each redirect and referral must be correctly interpreted
-and followed by a client. Therefore, RDAP extensions must be constructed with regard
-to the whole ecosystem, and be specified in such a manner as to
+and followed by a client for the query to be successful. Therefore, RDAP extensions must be constructed with regard
+to the whole ecosystem and be specified to
 accommodate these interconnections and the various paths and mechanisms
 used by clients to navigate them.
 
 ## Summary of Updates {#summary_of_updates}
 
-This document updates [@!RFC7480], [@!RFC9082], and [@!RFC9083] for the
-purposes of constraining how extensions are defined and interpreted. This document does
+This document updates RFCs 7480, 9082, and 9083 [@!STD95] by constraining how RDAP extensions are defined and interpreted. However, this document does
 not update any core RDAP requests or responses nor does it update or obsolete
 any existing RDAP extensions.
 This document gives guidance to implementations regarding the processing of RDAP extensions.
 
 This document describes the following methods for extending RDAP by registered extensions:
 
-1. JSON Names - The most common extension point for RDAP is the definition of new JSON names. Guidance for JSON names is provided in this document with regard to [@!RFC7480] and [@!RFC9083].
-1. URL Paths - New lookups and searches are defined using URL paths. This document clarifies the practice as described in [@!RFC9082].
-1. Query Strings and Parameters - Many queries use URL query strings and parameters to scope and/or enhance RDAP results. This document clarifies the practice as described in [@!RFC9082].
-1. HTTP Headers - Some extensions may use HTTP headers or header parameters not explicitly enumerated by [@!RFC7480].
-1. HTTP Status Codes - Some extensions may use HTTP status codes not explicitly enumerated by [@!RFC7480].
-1. Media Type Parameters - Some extensions may define additional media type parameters for the "application/rdap+json" media type ([@!RFC9083, section 10.1]).
-1. Object Classes - Extensions may define new types of objects to be queried. This document clarifies this method as described in [@!RFC9082] and [@!RFC9083].
+1. JSON Names: The most common RDAP extension point is the definition of new JSON names. Guidance for JSON names is provided in this document with regard to RFC 7480 and RFC 9083 [@!STD95].
+1. URL Paths: New lookups and searches are defined using URL paths. This document clarifies the practice as described in RFC 9082 [@!STD95].
+1. Query Strings and Parameters: Many queries use URL query strings and parameters to scope and/or enhance RDAP results. This document clarifies the practice described in RFC 9082 [@!STD95].
+1. HTTP Headers: Some extensions may use HTTP headers or header parameters not explicitly enumerated by RFC 7480 [@!STD95].
+1. HTTP Status Codes: Some extensions may use HTTP status codes not explicitly enumerated by RFC 7480 [@!STD95].
+1. Media Type Parameters: Some extensions may define additional media type parameters for the "application/rdap+json" media type (Section 10.1 of RFC 9083 [@!STD95]).
+1. Object Classes: Extensions may define new types of objects to be queried. This document clarifies this method as described in RFC 9082 and RFC 9083 [@!STD95].
 
 Additionally, this document updates the IANA registry practices for RDAP. See (#iana_considerations).
 
-## Document Terms
+## Definitions and Terminology
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
 "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED",
@@ -103,18 +106,19 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
 described in BCP 14 [@!RFC2119] [@!RFC8174] when, and only when, they
 appear in all capitals, as shown here.
 
+The document makes use of the terms defined in RFCs 7480, 9082, and 9083 [@!STD95].
+
 # Extension Identifiers {#extension_identifiers}
 
 ## Purpose {#purpose}
 
-[@!RFC7480, section 6] describes the identifier used to signify RDAP
-extensions and the IANA registry ([@iana-rdap-extensions-registry]) into which RDAP extensions are to be
-registered.
+Section 6 of RFC 7480 [@!STD95] describes identifiers used to signify RDAP
+extensions (called, extension identifiers). In addition, Section 8.1 of RFC 7480 [@!STD95] creates the IANA registry ([@iana-rdap-extensions-registry]) used for RDAP extensions.
 
 When in use in RDAP, extension identifiers are prepended to URL path
 segments, URL query parameters, and JSON object member names.
-They are also included in the "rdapConformance" array ([@!RFC9083, section 4.1]) member of each
-response that relies on the
+RDAP extension identifiers are also included in the "rdapConformance" array (Section 4.1 of RFC 9083 [@!STD95]) member of each
+response that relies upon the
 extension, so that clients can determine the extensions being used by
 the server for that response.  The "/help" query returns a response with an
 "rdapConformance" member containing the identifiers for all extensions
@@ -132,25 +136,25 @@ and/or responses, extensions can also be used to signal server policy
 (for example, specifying the conditions of use for existing response
 structures). Extensions that signal server
 policy are called "profiles". Profile extensions are often used
-by a class of RDAP server operators, such as the [@icann-profile] used
-by gTLD registries and registrars and the [@nro-profile] used by RIRs.
+by a class of RDAP server operators, such as [@icann-profile] used
+by Generic Top-Level Domain (gTLD) registries and registrars and [@nro-profile] used by RIRs.
 
-Profile extensions MAY do the following:
+Profile extensions MAY:
 
 * Specify the required use of specific extensions (and versions thereof) and their usage.
-* Specify specific optional or required queries, object classes, or JSON structures defined in [@!RFC9082] and [@!RFC9083].
-* Limit, restrict, or require the values of specific data in queries and responses defined in [@!RFC9082] and [@!RFC9083].
+* Specify specific optional or required queries, object classes, or JSON structures defined in RFC 9082 and RFC 9083 [@!STD95].
+* Limit, restrict, or require the values of specific data in queries and responses defined in RFC 9082 and RFC 9083 [@!STD95].
 
-Profiles MUST NOT define new protocol elements.
+Profiles MUST NOT define new RDAP protocol elements.
 
 Some profile extensions exist to denote the usage of values placed into an
 IANA registry, such as the IANA RDAP registries, or the usage of
 extensions for specifications used in RDAP responses, such as extended
 vCard/jCard properties.
 
-For example, an extension may be used to signal desired processing of
+Figure 1 provides an example to illustrate how an extension may be used to signal desired processing of
 a "rel" attribute in a "links" array, where the "rel" value is
-registered in the [@link-relations]:
+registered in [@iana-link-relations].
 
 !---
     {
@@ -170,7 +174,7 @@ registered in the [@link-relations]:
       ]
     }
 !---
-Figure: Example of "sideways" link relation.
+Figure 1: Example of "sideways" Link Relation.
 
 Profile extensions 
 leverage the appearance of their identifier in the "rdapConformance"
@@ -179,38 +183,38 @@ Profile extensions that mandate the implementation of another
 extension MUST require that the implementers include the extension
 identifier for that other extension in the "rdapConformance" array.
 
-[@!RFC7480] mandates the implementation of HTTPS but does not mandate
+Section 7 of RFC 7480 [@!STD95] mandates support of HTTPS but does not mandate
 its use. Some profile extensions, especially those used by classes of
 server operators, specify the required use of HTTPS and disallow the
 use of unencrypted HTTP. Similarly, some profile extensions specify
 the availability of service over IPv6.
 
-As described above, these characteristics are not exclusive to profile
-extensions and may be found in extensions defining new queries, JSON, and
+These characteristics are not exclusive to profile
+extensions and may be found in extensions defining new queries, JSON member names, and
 other RDAP extension points (see (#summary_of_updates)).
 
 ### Multiple Identifiers in Single Extension
 
-Extension specifications MAY define more than one extension identifier.
+An extension specification MAY define more than one extension identifier.
 The server MUST list all extension identifiers used to generate a response
 in the "rdapConformance" array. The server MUST list all supported
 extension identifiers in the "rdapConformance" array of a response to a "/help" request.
 
 ## Syntax {#syntax}
 
-In brief, [@!RFC7480, section 6] specifies that RDAP extension
+In brief, Section 6 of RFC 7480 [@!STD95] specifies that RDAP extension
 identifiers start with a US-ASCII alphabetic character, may contain
 US-ASCII alphanumeric characters and "_" (underscore) characters,
 and should not begin with "xml". This formulation was chosen to
 allow compatibility with variable names in programming languages
-and transliteration with XML. [@!RFC9083, section 2.1] applies the
+and transliteration with XML. Section 2.1 of RFC 9083 [@!STD95] applies the
 same limits to JSON member names.
 
-RDAP extension identifiers have no explicit structure, and are opaque
+RDAP extension identifiers have no explicit structure; extension identifiers are opaque
 insofar as no inner-meaning can be "seen" in them.
 
 RDAP extensions MUST NOT define an extension identifier that is
-identical to an existing extension identifier, or identical to the
+identical to an existing extension identifier or identical to the
 part of an existing extension identifier that precedes any of its
 underscore characters. For example, if there were a pre-existing
 identifier of "example1_bar", another extension could not define the
@@ -218,14 +222,23 @@ identifier "example1". However, an extension could define
 "exampleThing" if there were a pre-existing definition of
 "exampleThingOther", and vice versa.
 
-This document updates the guidance of [@!RFC7480] regarding underscore
+This document updates the guidance of RFC 7480 [@!STD95] regarding underscore
 characters: RDAP extensions MUST NOT use an underscore character in
 their RDAP extension identifier. Because an extension identifier is
-joined to path segments, query parameter names, and JSON member names
+joined to URI path segments, URI query parameter names, and JSON member names
 with an underscore, an identifier that itself contains an underscore
 could be mistaken for one of those names. Implementers should be
 aware that existing extension identifiers do contain underscore
 characters.
+
+RFC 7480 [@!STD95] does not explicitly state that extension identifiers are
+case-sensitive. This document clarifies the formulation in Section 6 of RFC 7480 [@!STD95]
+to explicitly note that extension identifiers are case-sensitive, and
+extension identifiers MUST NOT be registered where a new identifier is
+a mixed-case version of an existing identifier (see (#rdap_extensions_registry)). For example, given
+"lunarNIC" is already registered as an identifier, then a new registration
+with "lunarNic" (note the lowercase "ic" in "Nic") would not be
+allowed.
 
 Extension identifiers containing the word "ietf" in any mixed capitalization
 MUST have IETF consensus.
@@ -236,27 +249,19 @@ identifiers are reserved for use as examples in documentation.
 Extension identifiers starting with "draft" are reserved for descriptions of works in-progress
 and MUST NOT be registered in [@iana-rdap-extensions-registry].
 
-[@!RFC7480] does not explicitly state that extension identifiers are
-case-sensitive.  This document clarifies the formulation in [@!RFC7480]
-to explicitly note that extension identifiers are case-sensitive, and
-extension identifiers MUST NOT be registered where a new identifier is
-a mixed-case version of an existing identifier (see (#rdap_extensions_registry)). For example, given
-"lunarNIC" is already registered as an identifier, then a new registration
-with "lunarNic" (note the lowercase "ic" in "Nic") would not be
-allowed.
-
 ### Bare Extension Identifiers
 
 A "bare" extension identifier is one that is used without a prefix
 (e.g., "exampleExt" instead of "exampleExt_author").
 
-[@!RFC7480, section 6] establishes the ABNF "name" rule for
+Section 6 of RFC 7480 [@!STD95] establishes the ABNF "name" rule for
 "prefixes used in JSON data serialization and URI path segments"
 as well as for "production of JSON names".
 
-[@!RFC9083, section 2.1] states the following when using the names of
+Section 2.1 of RFC 9083 [@!STD95] states the following when using the names of
 JSON members:
 
+{: quote}
 >  Clients of these JSON responses SHOULD ignore unrecognized JSON
 >  members in responses.  Servers can insert members into the JSON
 >  responses, which are not specified in this document, but that does
@@ -268,21 +273,21 @@ JSON members:
 >  specification of the JSON member, and failure to use one could
 >  cause an implementer to assume the server is erroneously using a
 >  name from this specification.  This allowance does not apply to
->  jCard [@!RFC7095] objects.  The full JSON name (the prefix plus the
+>  jCard [RFC7095] objects.  The full JSON name (the prefix plus the
 >  underscore plus the meaningful name) SHOULD adhere to the
 >  character and name limitations of the prefix registry described in
->  [@!RFC7480].  Failure to use these limitations could result in
+>  [RFC7480].  Failure to use these limitations could result in
 >  slower adoption as these limitations have been observed to aid
 >  some client programming models.
 
-Despite this, some RDAP extensions define only one JSON value and do
-not prefix it with their RDAP extension identifier, instead using the
+However, some RDAP extensions define only one JSON value and do
+not prefix it with their RDAP extension identifier. Instead, these extensions use the
 extension identifier as the JSON name for that JSON value.  That is,
 the extension identifier is used "bare" and not appended with an
 underscore character and subsequent names.
 
 Consider the example in (#child_json_values). Using the bare extension identifier pattern,
-that example could be written as:
+that example could be written as depicted in Figure 2.
 
 !---
     {
@@ -310,18 +315,18 @@ that example could be written as:
       }
     }
 !---
-Figure: Example of a bare identifier.
+Figure 2: Example of a Bare Identifier.
 
-While [@!RFC9083] is specific to JSON, the use of a bare extension identifier also applies
-to other identifiers of RDAP extensions (see [@!RFC7480]), such as query parameters and object class names.
+While RFC 9083 [@!STD95] is specific to JSON, the use of a bare extension identifier also applies
+to other identifiers of RDAP extensions (see RFC 7480 [@!STD95]), such as query parameters and object class names.
 Identifiers of an RDAP extension which need a prefix to avoid name collision with identifiers
-of other RDAP extensions or RDAP as specified in [@!RFC7480], [@!RFC9082], and [@!RFC9083] are
+of other RDAP extensions or RDAP as specified in [@!STD95] are
 referred to as namespaced identifiers.
 
-Usage of a bare extension identifier conflicts with the guidance in [@!RFC9083, section 2.1]
-and the intended usage of extension identifiers specified in [@!RFC7480, section 6].
+Usage of a bare extension identifier conflicts with the guidance in Section 2.1 of RFC 9083 [@!STD95]
+and the intended usage of extension identifiers specified in Section 6 of RFC 7480 [@!STD95].
 Previously, extension authors have used this pattern when only one query path, JSON name,
-and/or object class is being defined by the extension.
+and/or object class is being defined by an extension.
 
 Implementation experience has shown that an extension using a bare identifier can be interoperable,
 though more difficult to process and parse in some instances. Furthermore, prefixed identifiers
@@ -335,7 +340,7 @@ Implementers should be aware that some existing extensions use bare extension id
 
 ### Usage in Paths {#usage_in_paths}
 
-[@!RFC9082, section 5] describes the use of extension identifiers in
+Section 5 of RFC 9082 [@!STD95] describes the use of extension identifiers in
 formulating URLs for RDAP queries. The extension identifiers are
 to be prepended to the path segments they use. For example, if an
 extension uses the identifier "exampleExt", then the path segments used in
@@ -346,16 +351,15 @@ would be like so:
     https://base.example/exampleExt_fizz
     https://base.example/exampleExt_fazz
 
-While [@!RFC9082] describes the extension identifier as a prepended
+While RFC 9082 [@!STD95] describes the extension identifier as a prepended
 string to a path segment, it does not describe the usage of the
 extension identifier as a path segment.
 
 Extensions defining new URL paths MUST explicitly define the expected
 responses for each new URL path. New URL paths may return existing
-object classes or search results as defined in [@!RFC9083], object
+object classes or search results as defined in RFC 9083 [@!STD95] , object
 classes or search results defined by the extension (see
-(#object_classes_in_extensions) and (#search_results_in_extensions)
-below), or object classes or search results from other extensions.
+(#object_classes_in_extensions) and (#search_results_in_extensions)), or object classes or search results from other extensions.
 
 Additionally, RDAP extensions MUST NOT append a path segment to an
 existing path segment as this practice increases the likelihood of collisions
@@ -364,22 +368,22 @@ with the queries defined by an extension (e.g., extension "example2" defining
 
 ### Usage in Query Parameters {#usage_in_query_parameters}
 
-Although [@!RFC9082] describes the use of URL query strings, it does
-not define their use with extensions. [@!RFC7480] instructs servers to
+Although RFC 9082 [@!STD95] describes the use of URL query strings, it does
+not define their use with extensions. RFC 7480 [@!STD95] instructs servers to
 ignore unknown query parameters, where a query parameter is defined
 as an explicitly named value in a query string. Therefore, the use
 of query parameters, whether prefixed with an extension identifier or
-not, is not specified by [@!RFC9082] and [@!RFC7480].
+not, is not specified by RFC 7480 and RFC 9082 [@!STD95].
 
-Furthermore, [@!RFC3986] and [@!RFC9110] do not define the name=value
+Furthermore, [@!RFC3986] and [@!RFC9110] do not define the `name=value`
 pair format of a query string. This is defined in [@!WHATWG].
 
-Despite this, there are several extensions that do specify query
-parameters. This document updates [@!RFC9082] by specifying the use
+However, there are several extensions that do specify query
+parameters. This document updates RFC 9082 [@!STD95] by specifying the use
 of query strings in extensions.
 
 When an RDAP extension defines the use of query strings as a set
-of query parameters, they are to follow the form for the form-urlencoded
+of query parameters, these parameters MUST follow the form for the form-urlencoded
 media type as defined in [@!WHATWG]. The query
 parameter names MUST be constructed in the same manner as URL path
 segments (that is, extension identifier + '_' + parameter name).
@@ -391,7 +395,7 @@ parameters.
 
 RDAP extensions MAY define other forms of URL query strings, but they
 will be incompatible with RDAP extensions using query parameters and the
-searches defined in [@!RFC9083]. The reverse is also true:
+searches defined in RFC 9082 [@!STD95]. The reverse is also true:
 RDAP extensions using query parameters will be incompatible with extensions
 using other forms of URL query strings.
 
@@ -399,7 +403,7 @@ using other forms of URL query strings.
 
 ### Basic Requirements {#usage_in_responses}
 
-[@!RFC9083, section 2] describes the use of extension identifiers in
+Section 2 of RFC 9083 [@!STD95] describes the use of extension identifiers in
 the JSON returned by RDAP servers. Just as in URLs, the extension
 identifier is prepended to JSON names to create a namespace so that
 the JSON name from one extension will not collide with the JSON name
@@ -407,11 +411,12 @@ from another extension.
 
 [@!RFC9083] states:
 
+{: quote}
 > Clients of these JSON responses SHOULD ignore unrecognized JSON members in responses.
 
 This document updates this guidance: clients MUST ignore unknown JSON names.
 
-The example given in [@!RFC9083], which incorrectly omits the "rdapConformance" array
+The example given in Section 2 of RFC 9083 [@!STD95], which incorrectly omits the "rdapConformance" array
 and "objectClassName" string, is as follows:
 
 !---
@@ -441,10 +446,10 @@ In the example above, the extension identified by "lunarNIC" is prepended
 to the member names of both a JSON string ("lunarNic_beforeOneSmallStep")
 and a JSON array ("lunarNIC_harshMistressNotes").
 
-As [@!RFC9083, section 4.1] requires the use of the "rdapConformance"
+As Section 4.1 of RFC 9083 [@!STD95] requires the use of the "rdapConformance"
 data structure, and the "objectClassName" string is required of all
 object class instances, a complete example based on the example from
-[@!RFC9083] would be:
+RFC 9083 would be:
 
 !---
     {
@@ -473,7 +478,7 @@ object class instances, a complete example based on the example from
       ]
     }
 !---
-Figure: Corrected example from RFC 9083.
+Figure: Corrected Example from RFC 9083.
 
 ### Child JSON Values {#child_json_values}
 
@@ -508,16 +513,16 @@ The following example shows this use with a JSON object:
       }
     }
 !---
-Figure: Usage of child JSON members.
+Figure: Usage of Child JSON Members.
 
-Here the JSON name "exampleExt_author" will separate the JSON from other
+In this example, the JSON name "exampleExt_author" will separate the JSON from other
 extensions that may have an "author" structure. But the JSON contained
 within "exampleExt_author" need not be prepended, as collision is
 avoided by the use of "exampleExt_author".
 
 ### Object Classes in Extensions {#object_classes_in_extensions}
 
-As described in [@!RFC9082] and (#usage_in_requests), an extension may
+As described in RFC 9082 [@!STD95] and (#usage_in_requests), an extension may
 define new paths in URLs.  If the extension describes the behavior of
 an RDAP query using that path to return an instance of a new class of
 RDAP object, the JSON names are not required to be prepended with the
@@ -543,12 +548,12 @@ JSON names:
       }
     }
 !---
-Figure: Example object class name with extension identifier.
+Figure: Example Object Class Name with Extension Identifier.
 
 Extension authors are encouraged to use the "camel case" style described
 in (#camel_casing).
 
-Though "objectClassName" is a string and [@!RFC9083] does
+Though "objectClassName" is a string and RFC 9083 [@!STD95] does
 define one object class name with a space separator (i.e., "ip
 network"), this document disallows further use of
 a space character in object class names. Extensions MUST NOT define
@@ -557,7 +562,7 @@ requires URL-encoding.
 
 ### Search Results in Extensions {#search_results_in_extensions}
 
-As described in [@!RFC9082] and (#usage_in_requests), an extension may define
+As described in RFC 9082 [@!STD95] and (#usage_in_requests), an extension may define
 new paths in URLs.  If the extension describes the behavior of an
 RDAP query using the path to return an RDAP search result for a
 new object class, the JSON name of the search result MUST be
@@ -594,14 +599,15 @@ string as defined in (#object_classes_in_extensions).  For example:
       ]
     }
 !---
-Figure: Example search result name with extension identifier.
+Figure: Example Search Result Name with Extension Identifier.
 
 ### rdapConformance Population
 
-[@!RFC9083, section 4.1] offers the following guidance on including
+Section 4.1 of RFC 9083 [@!STD95] offers the following guidance on including
 extension identifiers in the "rdapConformance" member of an RDAP
 response:
 
+{: quote}
 > A response to a "help" request will include identifiers for all of
 > the specifications supported by the server. A response to any
 > other request will include only identifiers for the specifications
@@ -618,12 +624,12 @@ content within the JSON, which includes profile extension identifiers (see (#pro
 Each extension identifier MUST be free from conflict with the other identifiers
 with respect to their syntax and semantics.
 
-Note that this document does not update the guidance from [@!RFC9083, section 4.1]
+Note that this document does not update the guidance from Section 4.1 of RFC 9083 [@!STD95]
 regarding "/help" responses and the "rdapConformance" array.
 
 ### Camel Casing {#camel_casing}
 
-The styling convention used in [@!RFC9083] for JSON names is often
+The styling convention used in RFC 9083 [@!STD95] for JSON names is often
 called "camel casing", in reference to the hump of a camel. In this
 style, the first letter of every word, except the first word,
 composing a name is capitalized.  This convention was adopted to
@@ -638,8 +644,8 @@ Extensions MAY require the use of specific HTTP headers but
 MUST NOT redefine their meanings.
 
 Extensions MAY require the use of HTTP status codes not explicitly enumerated
-in [@!RFC7480]. However, extensions MUST NOT redefine the meaning of any HTTP
-status codes in [@http-status-codes].
+in RFC 7480 [@!STD95]. However, extensions MUST NOT redefine the meaning of any HTTP
+status codes in [@iana-http-status-codes].
 
 Extensions MAY define new media type parameters for the "application/rdap+json" media
 type. Extensions MUST NOT redefine the meaning of existing media type parameters.
@@ -653,17 +659,18 @@ or media type parameters MUST have IETF consensus.
 
 ## Redirects {#redirects_implementer}
 
-[@!RFC7480] describes the use of redirects in RDAP. Redirects are
+RFC 7480 [@!STD95] describes the use of redirects in RDAP. Redirects are
 prominent in the discovery of authoritative RIR servers, as the
-process outlined in [@!RFC9224], which uses IANA allocations, does not
+process outlined in RFC 9224 [@!STD95], which uses IANA allocations, does not
 account for transfers of resources between RIRs.
-[@!RFC7480, section 4.3] instructs servers to ignore unknown query parameters, where
+
+Section 4.3 of RFC 7480 [@!STD95] instructs servers to ignore unknown query parameters, where
 "unknown" generally means no defined implementation behavior. As it
 relates to issuing URLs for redirects, servers MUST NOT blindly copy
 query parameters from a request to a redirect URL as query parameters
 may contain sensitive information, such as security credentials, not
 relevant to the target server of the URL. Following the advice in
-[@!RFC7480], servers MUST only place query parameters in redirect URLs
+RFC 7480 [@!STD95], servers MUST only place query parameters in redirect URLs
 when it is known by the origin server (the server issuing the
 redirect) that the target server (the server referenced by the
 redirect) can process the query parameter and is a proper target for
@@ -682,11 +689,11 @@ is detected. Servers MUST NOT issue responses that cause referral loops.
 ## Interpretation of IANA Registry Values
 
 RDAP clients SHOULD match values of "rdapConformance" array with the
-values in the [@iana-rdap-extensions-registry] using case-insensitive
+values in [@iana-rdap-extensions-registry] using case-insensitive
 matching to handle server implementations incorrectly using the wrong
 case. Servers MUST use the registered values.
 
-RDAP clients SHOULD match values in the [@iana-rdap-json-values-registry]
+RDAP clients SHOULD match values in [@iana-rdap-json-values-registry]
 using case-insensitive matching to handle scenarios in which servers
 incorrectly use the wrong case. Servers MUST use the case of the registered values.
 
@@ -711,7 +718,7 @@ servers of differing authorities.
 Extensions MAY use query parameters in scenarios where the client has
 a priori knowledge of the authoritative server to which queries are to
 be sent and will be sending queries to that server directly.
-Searches ([@!RFC9083, section 8]) are an example scenario where a
+Searches (Section 8 of RFC 9083 [@!STD95]) are an example scenario where a
 client will be operating in this way.
 
 In general, extension authors should be mindful of situations
@@ -728,7 +735,7 @@ Additionally, requiring clients
 to handle redirects at the RDAP layer adds complexity to the client in
 that additional logic must be implemented to handle redirect loops,
 parameter deconfliction, and URL encoding. The guidance given in
-[@!RFC7480, section 5.2] exists to simplify clients, especially those
+Section 5.2 of RFC 7480 [@!STD95] exists to simplify clients, especially those
 constructed with shell scripts and HTTP command-line utilities.
 
 Where extensions specify redirects, especially among servers operated
@@ -740,8 +747,8 @@ in which those servers cause a redirect loop. See (#referral_and_redirect_loops)
 It is common in the RDAP ecosystem to link from one RDAP resource to
 another, such as can be found in domain registrations in gTLD DNRs.
 These are typically conveyed in the link structure defined in
-[@!RFC9083, section 4.2] and use the "application/rdap+json" media
-type.  For example:
+Section 4.2 of RFC 9083 [@!STD95] and use the "application/rdap+json" media
+type. For example:
 
 !---
     {
@@ -751,7 +758,7 @@ type.  For example:
       "type": "application/rdap+json"
     }
 !---
-Figure: Example of a referral in a link object.
+Figure: Example of a Referral in a Link Object.
 
 Extensions MUST explicitly define any required behavioral changes to
 the processing of referrals.  If an extension does not make any
@@ -760,14 +767,14 @@ provided by referrals requires no additional processing or
 modification to use in the dereferencing of the referral.
 
 Extensions MAY define referral processing behaviors of referrals
-defined in other extensions or in [@!RFC9083].
+defined in other extensions or in RFC 9083 [@!STD95].
 
 Servers MUST NOT use multiple extensions in a response with processing
 requirements over the same referrals where clients would not
 be able to process the referrals in a deterministic way.
 
-Extensions MUST register new link relations in the [@link-relations] registry.
-The expert reviewers of this registry may require the relationship name
+Extensions MUST register new link relations in [@iana-link-relations] registry.
+Designated expert reviewers of this registry may require the relationship name
 be prepended with "rdap-".
 
 When defining the usage of link relations, extensions MUST specify
@@ -797,11 +804,11 @@ in "exampleExt2" instead of redefining new, equivalent structures:
       "objectClassName": "autnum",
       "startAutnum": 64496,
       "endAutnum": 64497,
-      "exampleExt1_cones": [ 64498, 64499],
-      "exampleExt2_adjacents": [ 64500, 64501 ]
+      "exampleExt1_cones": [64498, 64499],
+      "exampleExt2_adjacents": [64500, 64501]
     }
 !---
-Figure: Example of an extension using another extension.
+Figure: Example of an Extension Using Another Extension.
 
 ## Extension Versioning {#versioning}
 
@@ -826,19 +833,19 @@ extension that takes the place of another:
    the successor uses an extension identifier different from the one used by the predecessor. 
 
 Compatibility of revisions and superseders with their predecessors is
-taken from the rules in [@!RFC7480], [@!RFC9082], and [@!RFC9083] regarding
+taken from the rules in RFC 7480,  RFC 9082, and RFC 9083 regarding
 the recognition of protocol elements, where a protocol element is 
 considered to be, but not limited to, JSON names, JSON values, query parameters, query paths, etc.
 Some of these rules are explicit, such as ignoring unknown query parameters and
 JSON names, while others are implicit to the operation of HTTP and JSON, such as
 when a JSON name is specified to have a specific data type.
 
-RDAP, as defined by [@!RFC7480], [@!RFC9082], and [@!RFC9083], does not have mechanisms
+RDAP [@!STD95] does not have mechanisms
 to enable a client to signal to a server the client's preferred extensions or versions of
 extensions, structures describing meta-data of extensions, discovery mechanisms
 requiring clients to obtain a priori knowledge of server capabilities, and other
 facilities that might enhance the interaction of clients and servers with regard to
-RDAP extensions. However, it is possible that future updates to the RDAP protocol,
+RDAP extensions. However, it is possible that future updates to RDAP,
 definitions of Best Current Practices, and/or the specification of new capability-enhancing
 RDAP extensions could add such features.
 
@@ -901,7 +908,7 @@ The following is a non-exhaustive list of other types of breaking changes:
 ### Non-breaking Changes in Revisions {#nonbreaking_changes}
 
 The following are considered non-breaking changes between a revision and
-its predecessor.
+its predecessor:
 
  - New referrals
  - New JSON members
@@ -931,7 +938,7 @@ Implementers of such changes should consider the following:
  - Whether the extension itself should define how versioning is
    handled within the extension documentation (see [@?I-D.ietf-regext-rdap-versioning] for an example of how this might work).
 
-If the predecessor and superseder can apply simultaneously to the same request or
+If a predecessor and superseder can apply simultaneously to the same request or
 response, their processing requirements MUST NOT conflict in a way that prevents
 deterministic processing. Using the rules for RDAP namespaced identifiers
 (see (#syntax)) will typically prevent identifier collisions. However, namespaces
@@ -942,7 +949,7 @@ which may include the use of mechanisms described in other specifications.
 
 Some strategies using the mechanisms already defined in RDAP are
 described below. Other strategies may be feasible, including those
-possible with updates to the RDAP protocol, definitions of Best Current
+possible with updates to RDAP, definitions of Best Current
 Practices, and/or the specification of new capability-enhancing RDAP
 extensions.
 
@@ -968,7 +975,7 @@ Take for example this RDAP response for "example0":
 Figure: Example with "example0_malwareReputationId".
 
 A superseder may define the same functionality with
-equivalent structures.
+equivalent structures:
 
 !---
     {
@@ -982,7 +989,7 @@ equivalent structures.
       "example1_spamReputationId": 7890
     }
 !---
-Figure: Example where "example1" replicates "example0" and adds new members.
+Figure: Example Where "example1" Replicates "example0" and Adds New Members.
 
 During a transition period, both extensions could be in use to have interoperability
 with clients with processing logic specific to the superseder and clients with processing logic only specific
@@ -1002,7 +1009,7 @@ to the predecessor.
       "example1_spamReputationId": 7890
     }
 !---
-Figure: Example where "example0" and "example1" both have "malwareReputationId".
+Figure: Example Where "example0" and "example1" Both Have "malwareReputationId".
 
 A non-overlapping superseder may replicate all the functionality of the predecessor,
 or it may replicate only parts of the predecessor. The specification for a superseder MUST
@@ -1030,7 +1037,7 @@ previous extension. For example:
       "example1_spamReputationId": 7890
     }
 !---
-Figure: Example where "example0" is required and "example1" adds the new member.
+Figure: Example Where "example0" is Required and "example1" Adds a New Member.
 
 And at some future time, another overlapping superseder such as "example9" may no longer
 need the function provided by "example0" and may cease to reference it.
@@ -1071,7 +1078,7 @@ and non-changing and MUST NOT be denoted as a "work in progress"
 or similar description.
 3. Extension specifications MUST NOT define request and response
 exchanges over an unencrypted HTTP connection. Extensions
-should also be compliant with the security considerations of [@!RFC7481].
+should also be compliant with the security considerations of RFC 7481.
 4. Extension specifications MUST NOT forbid the use of RDAP services over IPv6.
 5. The use of the various RDAP extension points, as described in (#summary_of_updates),
 should be clearly delineated.
@@ -1092,13 +1099,12 @@ Though RDAP gives each extension its own namespace, the definition of
 an extension may reuse definitions found in the base RDAP
 specification or in any other registered extension.
 
-[@!RFC9083] notes that the extension identifiers provide a "hint" to
+RFC 9083 notes that the extension identifiers provide a "hint" to
 the client as to how to interpret the response. This wording does not
 intentionally restrict the extension to defining only JSON values
 within the extension's namespace.  Therefore, an extension may define
 the use of its own JSON values together with the use of JSON values
-from other extensions or RDAP specifications. As with the
-[@icann-profile] and [@nro-profile] extensions, the extension may 
+from other extensions or RDAP specifications. As with [@icann-profile] and [@nro-profile] extensions, the extension may 
 simply signal policy applied to previously defined RDAP structures
 (see (#profiles)).
 
@@ -1133,49 +1139,52 @@ extensions that are similarly non-compliant will not be registered.
 
 ## RDAP Extensions Registry {#rdap_extensions_registry}
 
-[@!RFC7480] defines [@iana-rdap-extensions-registry].
+RFC 7480 [@STD95] defines the "RDAP Extensions" registry [@iana-rdap-extensions-registry].
 This document does not change the purpose of this registry but does
-update the structure and procedures to be used by its expert reviewers.
+update the structure and procedures to be used by its designated experts.
 
 ### Deprecation Date
 
-IANA is instructed to add a new "Deprecation Date" field to each registration
-in the registry. This field is to remain empty unless IANA is given a date to
-place in the field. A registrant, as denoted by the contact field of the registry,
-may request of IANA to deprecate their RDAP extension. The IESG may request of the
-IANA to deprecate any RDAP extension in the registry.
+IANA is instructed to add a new "Deprecation Date" column to the "RDAP Extensions" registry.
 The "Deprecation Date" field should use the full-date ABNF rule specified in [@!RFC3339].
+The "Deprecation Date" field of a registration must be empty unless IANA is given a date to
+place in the field for that registration entry. A registrant, as denoted by the contact field of the registry,
+may request of IANA to deprecate their RDAP extension.
+The IESG may request of the IANA to deprecate any RDAP extension in the registry.
 
 IANA is requested to record the RDAP extensions "icann_rdap_response_profile_0" and
 "icann_rdap_technical_implementation_guide_0", currently marked as obsolete,
 with the deprecation date of 2025-08-21.
 
+This document requests IANA to update the reference of the "RDAP Extensions" registry
+to also list this document as an additional reference.
+
 ### Registration Procedures
 
-Extension authors are encouraged but not required to seek an informal review
+Extension authors are encouraged, but not required, to seek for an informal review
 of their extension by sending a request for review to regext@ietf.org or its
 successor.
 
-The registration template of this registry is found in [@!RFC7480] and is unchanged by this document.
-It is requested of the IANA that all registrations from both IETF and non-IETF origins be copied to regext@ietf.org
+The registration template of the "RDAP Extensions" registry [@iana-rdap-extensions-registry] can be found in Section 8.1 of RFC 7480 [@STD95]; it is unchanged by this document.
+It is requested of the IANA that all registration requests from both IETF and non-IETF origins be copied to regext@ietf.org
 or its successor.
 
-Extensions MUST be documented in a stable, non-changing, and
+Extensions must be documented in a stable, non-changing, and
 readily available reference, in sufficient detail that
 interoperability between independent implementations is possible,
-and MUST NOT be denoted as a "work in progress" or similar description.
+and must not be denoted as a "work in progress" or similar descriptions.
 
 ### Expert Review
 
-The RDAP Extensions Registry should have as a minimum three expert
-reviewers and ideally four or five, with one expert reviewer designated
+The "RDAP Extensions" registry [@iana-rdap-extensions-registry] should have as a minimum three designated experts
+and ideally four or five, with one expert designated
 as the "primary" expert and given the additional role of coordinating
-expert reviews.  An expert reviewer assigned to
-the review of an RDAP extension registration must have another expert
-reviewer double-check any submitted registration.
+expert reviews.  A designated expert assigned to
+the review of an RDAP extension registration request must have another designated expert
+double-check the registration request.
 
-Expert reviewers are to use the following criteria for extensions
-defined in this document, [@!RFC7480], [@!RFC9082], and [@!RFC9083].
+Designated expert have to use the following criteria for extensions
+defined in this document and [@STD95].
 The following is a non-exhaustive checklist:
 
 1. Does the extension define an extension identifier following the naming
@@ -1193,54 +1202,60 @@ existing registration (see (#syntax))?
 
 As noted in (#syntax):
 
-* Any new registration that is a case-variant of an existing registration MUST be rejected.
-* Any registration containing the word "ietf" MUST have IETF consensus.
-* Registrations MUST NOT start with "example".
-* Registrations MUST NOT start with "draft".
+* Any new registration that is a case-variant of an existing registration must be rejected.
+* Any registration containing the word "ietf" must have IETF consensus.
+* Registrations must not start with "example".
+* Registrations must not start with "draft".
 
-As expert reviewers are considered to be subject-matter experts with regard to RDAP,
+As designated experts are considered to be RDAP experts,
 they are also expected to use their good technical judgement when evaluating requests.
+
+The designated experts must use the existing regext mailing list (regext@ietf.org) or its
+successor for public discussion of registration requests. Issues discovered during the evaluation must be shared with, and can be corrected by, the
+registrant until the designated experts explicitly decide to accept
+or reject the registration request.
 
 ## RDAP JSON Values Registry {#rdap_json_values_registry}
 
-[@!RFC9083, section 10.2] defines the [@iana-rdap-json-values-registry].
+Section 10.2 of RFC 9083 [@STD95] created the "RDAP JSON Values" registry [@iana-rdap-json-values-registry].
 This registry contains values to be used in the JSON values of RDAP responses.
 
 ### Registration Procedures
 
 Registrations into this registry may occur in IETF-defined RDAP extensions
 or via requests to the IANA. Authors of RDAP extensions not defined by the
-IETF MAY register values in this registry via requests to the IANA. IANA
+IETF may register values in this registry via requests to the IANA. IANA
 is requested to send a copy of all requests to
 regext@ietf.org or its successor (i.e., requests from both IETF and non-IETF origins).
 
-This document does not change the [@iana-rdap-json-values-registry] nor its purpose.
-However, this document does update the procedures for registrations and the
-processes to be used by its expert reviewers.
+This document does not change the "RDAP JSON Values" registry [@iana-rdap-json-values-registry] nor its purpose.
+However, this document updates the procedures for registrations and the
+processes to be used by its designated experts.
 
 In addition to the registration of values, RDAP extensions defined by
-the IETF and other IETF specifications MAY define additional value
-types (the "type" field).  These specifications MUST describe the
+the IETF and other IETF specifications may define additional value
+types (the "type" field).  These specifications must describe the
 specific JSON field to be used for each new value type.
 
-[@!RFC9083, section 10.2] defines the criteria for the values. Of these, criteria two
+Section 10.2 of RFC 9083 [@STD95] defines the criteria for the values. Of these, criteria two
 states:
 
+{: quote}
 > Values must be strings. They should be multiple words separated by single
 > space characters. Every character should be lowercased. If possible, every
 > word should be given in English and each character should be US-ASCII.
 
-All registrations SHOULD meet these requirements. However, there may be scenarios
+All registrations should meet these requirements. However, there may be scenarios
 in which it is more appropriate for the values to follow other
-requirements, such as for values also used in other specifications or documents.
-In such cases, the registration MUST include the justification when these
+requirements such as for values also used in other documents.
+In such cases, the registration must include the justification when these
 requirements are not followed.
 
-Registrations MUST NOT contain problematic code points as defined by [@!RFC9839, section 2.2].
+Registrations must not contain problematic code points as defined in [@!RFC9839, section 2.2].
 
-Registrations containing the word "ietf" MUST have IETF consensus.
+Registrations containing the word "ietf" must have IETF consensus.
 
-Registrations MUST NOT start with "example" because these JSON values
+Registrations must not start with "example" because these JSON values
 are reserved for use as examples in documentation.
 
 In all cases, it should be understood that additional registrations of RDAP JSON values occurring
@@ -1250,36 +1265,41 @@ without processing.
 
 ### Expert Review
 
-Designated experts MUST reject any registration that is a duplicate
+Designated experts must reject any registration that is a duplicate
 of an existing registration where a duplicate is defined as having
 the same type and value, and all registrations are to be
-considered case-insensitive.  That is, any new registration with a value
-that is a case-variant of an existing registration value MUST be rejected.
+considered case-insensitive. That is, any new registration with a value
+that is a case-variant of an existing registration value must be rejected.
 
-Definitions of new types (see above) MAY additionally constrain the
+Definitions of new types (see above) may additionally constrain the
 format of values for those new types beyond the specification of this
-document and [@!RFC9083].  Definition of new types requires IETF consensus.
+document and RFC 9083.  Definition of new types requires IETF consensus.
 
-[@iana-rdap-json-values-registry] should have as a minimum three expert reviewers
-and ideally four or five, with one expert reviewer designated as the "primary"
+[@iana-rdap-json-values-registry] should have as a minimum three designated experts
+and ideally four or five, with one expert designated as the "primary"
 expert and given the additional role of coordinating expert reviews.
-An expert reviewer assigned to the review of an RDAP
-JSON values registration must have another expert reviewer double-check any
+A designated expert assigned to the review of an RDAP
+JSON values registration must have another designated expert double-check the
 submitted registration.
 
-Expert reviewers are to use the criteria defined in [@!RFC9083, section 10.2].
-As expert reviewers are considered to be subject-matter experts with regard to RDAP,
+Designated experts have to use the criteria defined in Section 10.2 of RFC 9083 [@STD95].
+
+As  designated experts are considered to be RDAP experts,
 they are also expected to use their good technical judgement when evaluating requests.
+
+Issues discovered during the evaluation must be shared with, and can be corrected by, the
+registrant until the designated experts explicitly decide to accept
+or reject the registration request.
 
 # Security Considerations {#security_considerations}
 
 (#usage_in_query_parameters) describes the usage of query parameters and (#redirects_author) describes
 the restrictions extensions must follow to use them.
-[@!RFC7480, section 4.3] instructs servers to ignore
+Section 4.3 of RFC 7480 [@STD95] instructs servers to ignore
 unknown query parameters. As it relates to issuing URLs for redirects, servers
 MUST NOT blindly copy query parameters from a request to a redirect URL as
 query parameters may contain sensitive information, such as security credentials
-or tracking information, not relevant to the target server of the URL. Following the advice in [@!RFC7480],
+or tracking information, not relevant to the target server of the URL. Following the advice in RFC 7480 [@STD95],
 servers MUST only place query parameters in redirect URLs when it is known
 by the origin server (the server issuing the redirect) that the target server
 (the server referenced by the redirect) can process the query parameter and the
@@ -1324,7 +1344,7 @@ Gavin Brown, and Sue Hares.
     </front>
 </reference>
 
-<reference anchor='link-relations' target='https://www.iana.org/assignments/link-relations/link-relations.xhtml'>
+<reference anchor='iana-link-relations' target='https://www.iana.org/assignments/link-relations/link-relations.xhtml'>
     <front>
         <title>Link Relations</title>
         <author>
@@ -1351,7 +1371,7 @@ Gavin Brown, and Sue Hares.
     </front>
 </reference>
 
-<reference anchor='http-status-codes' target='https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml'>
+<reference anchor='iana-http-status-codes' target='https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml'>
     <front>
         <title>Hypertext Transfer Protocol (HTTP) Status Code Registry</title>
         <author>
