@@ -1083,7 +1083,7 @@ should also be compliant with the security considerations of RFC 7481.
 5. The use of the various RDAP extension points, as described in (#summary_of_updates),
 should be clearly delineated.
 
-Extension specifications should also consider if [Section 2.2 of @!RFC9839] is
+Extension specifications should also consider if [@!RFC9839, section 2.2] is
 applicable to the JSON data conveyed by the extension.
 
 When generically describing interactions with other extensions, specifications
