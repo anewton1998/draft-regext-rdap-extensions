@@ -174,7 +174,7 @@ registered in [@iana-link-relations].
       ]
     }
 !---
-Figure 1: Example of "sideways" Link Relation.
+Figure: Example of "sideways" Link Relation.
 
 Profile extensions 
 leverage the appearance of their identifier in the "rdapConformance"
@@ -261,7 +261,6 @@ as well as for "production of JSON names".
 Section 2.1 of RFC 9083 [@!STD95] states the following when using the names of
 JSON members:
 
-{: quote}
 >  Clients of these JSON responses SHOULD ignore unrecognized JSON
 >  members in responses.  Servers can insert members into the JSON
 >  responses, which are not specified in this document, but that does
@@ -315,7 +314,7 @@ that example could be written as depicted in Figure 2.
       }
     }
 !---
-Figure 2: Example of a Bare Identifier.
+Figure: Example of a Bare Identifier.
 
 While RFC 9083 [@!STD95] is specific to JSON, the use of a bare extension identifier also applies
 to other identifiers of RDAP extensions (see RFC 7480 [@!STD95]), such as query parameters and object class names.
@@ -411,7 +410,6 @@ from another extension.
 
 RFC 9083 [@!STD95] states:
 
-{: quote}
 > Clients of these JSON responses SHOULD ignore unrecognized JSON members in responses.
 
 This document updates this guidance: clients MUST ignore unknown JSON names.
@@ -607,7 +605,6 @@ Section 4.1 of RFC 9083 [@!STD95] offers the following guidance on including
 extension identifiers in the "rdapConformance" member of an RDAP
 response:
 
-{: quote}
 > A response to a "help" request will include identifiers for all of
 > the specifications supported by the server. A response to any
 > other request will include only identifiers for the specifications
@@ -1139,7 +1136,7 @@ extensions that are similarly non-compliant will not be registered.
 
 ## RDAP Extensions Registry {#rdap_extensions_registry}
 
-RFC 7480 [@STD95] defines the "RDAP Extensions" registry [@iana-rdap-extensions-registry].
+RFC 7480 [@!STD95] defines the "RDAP Extensions" registry [@iana-rdap-extensions-registry].
 This document does not change the purpose of this registry but does
 update the structure and procedures to be used by its designated experts.
 
@@ -1165,7 +1162,7 @@ Extension authors are encouraged, but not required, to seek for an informal revi
 of their extension by sending a request for review to regext@ietf.org or its
 successor.
 
-The registration template of the "RDAP Extensions" registry [@iana-rdap-extensions-registry] can be found in Section 8.1 of RFC 7480 [@STD95]; it is unchanged by this document.
+The registration template of the "RDAP Extensions" registry [@iana-rdap-extensions-registry] can be found in Section 8.1 of RFC 7480 [@!STD95]; it is unchanged by this document.
 It is requested of the IANA that all registration requests from both IETF and non-IETF origins be copied to regext@ietf.org
 or its successor.
 
@@ -1184,7 +1181,7 @@ the review of an RDAP extension registration request must have another designate
 double-check the registration request.
 
 Designated expert have to use the following criteria for extensions
-defined in this document and [@STD95].
+defined in this document and [@!STD95].
 The following is a non-exhaustive checklist:
 
 1. Does the extension define an extension identifier following the naming
@@ -1217,7 +1214,7 @@ or reject the registration request.
 
 ## RDAP JSON Values Registry {#rdap_json_values_registry}
 
-Section 10.2 of RFC 9083 [@STD95] created the "RDAP JSON Values" registry [@iana-rdap-json-values-registry].
+Section 10.2 of RFC 9083 [@!STD95] created the "RDAP JSON Values" registry [@iana-rdap-json-values-registry].
 This registry contains values to be used in the JSON values of RDAP responses.
 
 ### Registration Procedures
@@ -1237,7 +1234,7 @@ the IETF and other IETF specifications may define additional value
 types (the "type" field).  These specifications must describe the
 specific JSON field to be used for each new value type.
 
-Section 10.2 of RFC 9083 [@STD95] defines the criteria for the values. Of these, criteria two
+Section 10.2 of RFC 9083 [@!STD95] defines the criteria for the values. Of these, criteria two
 states:
 
 {: quote}
@@ -1282,7 +1279,7 @@ A designated expert assigned to the review of an RDAP
 JSON values registration must have another designated expert double-check the
 submitted registration.
 
-Designated experts have to use the criteria defined in Section 10.2 of RFC 9083 [@STD95].
+Designated experts have to use the criteria defined in Section 10.2 of RFC 9083 [@!STD95].
 
 As  designated experts are considered to be RDAP experts,
 they are also expected to use their good technical judgement when evaluating requests.
@@ -1295,11 +1292,11 @@ or reject the registration request.
 
 (#usage_in_query_parameters) describes the usage of query parameters and (#redirects_author) describes
 the restrictions extensions must follow to use them.
-Section 4.3 of RFC 7480 [@STD95] instructs servers to ignore
+Section 4.3 of RFC 7480 [@!STD95] instructs servers to ignore
 unknown query parameters. As it relates to issuing URLs for redirects, servers
 MUST NOT blindly copy query parameters from a request to a redirect URL as
 query parameters may contain sensitive information, such as security credentials
-or tracking information, not relevant to the target server of the URL. Following the advice in RFC 7480 [@STD95],
+or tracking information, not relevant to the target server of the URL. Following the advice in RFC 7480 [@!STD95],
 servers MUST only place query parameters in redirect URLs when it is known
 by the origin server (the server issuing the redirect) that the target server
 (the server referenced by the redirect) can process the query parameter and the
