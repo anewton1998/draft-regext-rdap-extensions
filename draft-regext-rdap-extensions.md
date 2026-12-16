@@ -383,7 +383,7 @@ parameters. This document updates RFC 9082 [@!STD95] by specifying the use
 of query strings in extensions.
 
 When an RDAP extension defines the use of query strings as a set
-of query parameters, these parameters have to follow the form for the form-urlencoded
+of query parameters, these parameters MUST follow the form for the form-urlencoded
 media type as defined in [@!WHATWG]. The query
 parameter names MUST be constructed in the same manner as URL path
 segments (that is, extension identifier + '_' + parameter name).
