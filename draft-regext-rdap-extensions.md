@@ -154,7 +154,7 @@ vCard/jCard properties.
 
 Figure 1 provides an example to illustrate how an extension may be used to signal desired processing of
 a "rel" attribute in a "links" array, where the "rel" value is
-registered in [@link-relations].
+registered in [@iana-link-relations].
 
 !---
     {
@@ -645,7 +645,7 @@ MUST NOT redefine their meanings.
 
 Extensions MAY require the use of HTTP status codes not explicitly enumerated
 in RFC 7480 [@!STD95]. However, extensions MUST NOT redefine the meaning of any HTTP
-status codes in [@http-status-codes].
+status codes in [@iana-http-status-codes].
 
 Extensions MAY define new media type parameters for the "application/rdap+json" media
 type. Extensions MUST NOT redefine the meaning of existing media type parameters.
@@ -773,7 +773,7 @@ Servers MUST NOT use multiple extensions in a response with processing
 requirements over the same referrals where clients would not
 be able to process the referrals in a deterministic way.
 
-Extensions MUST register new link relations in [@link-relations] registry.
+Extensions MUST register new link relations in [@iana-link-relations] registry.
 Designated expert reviewers of this registry may require the relationship name
 be prepended with "rdap-".
 
@@ -1344,7 +1344,7 @@ Gavin Brown, and Sue Hares.
     </front>
 </reference>
 
-<reference anchor='link-relations' target='https://www.iana.org/assignments/link-relations/link-relations.xhtml'>
+<reference anchor='iana-link-relations' target='https://www.iana.org/assignments/link-relations/link-relations.xhtml'>
     <front>
         <title>Link Relations</title>
         <author>
@@ -1371,7 +1371,7 @@ Gavin Brown, and Sue Hares.
     </front>
 </reference>
 
-<reference anchor='http-status-codes' target='https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml'>
+<reference anchor='iana-http-status-codes' target='https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml'>
     <front>
         <title>Hypertext Transfer Protocol (HTTP) Status Code Registry</title>
         <author>
