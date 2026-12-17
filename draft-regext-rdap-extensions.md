@@ -2,7 +2,7 @@
 Title = "Registration Data Access Protocol (RDAP) Extensions"
 area = "Applications and Real-Time Area (ART)"
 workgroup = "Registration Protocols Extensions (regext)"
-abbrev = "rdap-extensions"
+abbrev = "RDAP Extensions"
 ipr= "trust200902"
 updates = [7480, 9082, 9083]
 
@@ -356,7 +356,7 @@ extension identifier as a path segment.
 
 Extensions defining new URL paths MUST explicitly define the expected
 responses for each new URL path. New URL paths may return existing
-object classes or search results as defined in RFC 9083 [@!STD95] , object
+object classes or search results as defined in RFC 9083 [@!STD95], object
 classes or search results defined by the extension (see
 (#object_classes_in_extensions) and (#search_results_in_extensions)), or object classes or search results from other extensions.
 
@@ -1180,7 +1180,7 @@ expert reviews.  A designated expert assigned to
 the review of an RDAP extension registration request must have another designated expert
 double-check the registration request.
 
-Designated expert have to use the following criteria for extensions
+Designated experts have to use the following criteria for extensions
 defined in this document and [@!STD95].
 The following is a non-exhaustive checklist:
 
